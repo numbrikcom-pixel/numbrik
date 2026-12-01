@@ -150,8 +150,25 @@ def rail(cur):
 # Templated variant pages (N days/weeks from today, hourly/yearly pay conversions) are kept for visitors but
 # noindexed (Nov 14, 2026) so Google judges the site on its real calculators; links on them are still followed.
 THIN = re.compile(r"^/\d+-(days|weeks)-from-today/$|^/\d+-an-hour-is-how-much-a-year/$|^/\d+-a-year-is-how-much-an-hour/$")
+# Dec 1, 2026: Google stopped indexing the site after ~180 pages appeared in six weeks. To concentrate quality signals,
+# only the strongest calculators stay indexable; the rest stay live for visitors but are noindexed and left out of the sitemap.
+KEEP_TOOLS = {"hours-calculator", "tip-calculator", "sales-tax-calculator", "pay-raise-calculator", "ratio-calculator", "days-between-dates",
+  "auto-loan-calculator", "unit-converter", "final-grade-calculator", "calorie-calculator", "hourly-to-salary-calculator", "bmi-calculator",
+  "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "loan-calculator",
+  "compound-interest-calculator", "take-home-pay-calculator", "age-calculator", "date-calculator", "gpa-calculator", "grade-calculator",
+  "average-calculator", "scientific-calculator", "fraction-calculator", "discount-calculator", "house-affordability-calculator",
+  "retirement-calculator", "savings-calculator", "time-calculator", "invoice-generator", "emi-calculator", "sip-calculator",
+  "va-disability-calculator", "life-insurance-calculator", "car-insurance-calculator", "home-insurance-calculator",
+  "percent-change-calculator", "tdee-calculator", "word-counter", "days-from-today", "days-until-christmas", "days-until-new-year"}
+def pruned(path):
+    if THIN.match(path): return True
+    if path in ("/countdowns/", "/salary-conversions/"): return True
+    seg = path.strip("/")
+    if not seg or "/" in seg: return False
+    return (seg in TOOL_SLUGS or seg.startswith("days-until-")) and seg not in KEEP_TOOLS
+TOOL_SLUGS = {t["slug"] for t in T}
 def write(path, s):
-    if THIN.match(path):
+    if pruned(path):
         s = re.sub(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex, follow">', s, count=1)
     full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith((".xml", ".txt", ".html")) else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -409,7 +426,7 @@ for u in urls:
     _lm[u] = [hv, LASTMOD[u], 2]
 json.dump(_lm, open(_LM_FILE, "w"), indent=0, sort_keys=True)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-    f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{LASTMOD[u]}</lastmod></url>\n" for u in urls if not THIN.match(u)) + "</urlset>\n"
+    f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{LASTMOD[u]}</lastmod></url>\n" for u in urls if not pruned(u)) + "</urlset>\n"
 write("/sitemap.xml", sm)
 open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-6519470736644184, DIRECT, f08c47fec0942fa0\n")
 # 301s for thin pages removed on Nov 1, 2026, so their search signals go to the closest page
