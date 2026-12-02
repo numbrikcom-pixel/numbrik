@@ -152,17 +152,14 @@ def rail(cur):
 THIN = re.compile(r"^/\d+-(days|weeks)-from-today/$|^/\d+-an-hour-is-how-much-a-year/$|^/\d+-a-year-is-how-much-an-hour/$")
 # Dec 1, 2026: Google stopped indexing the site after ~180 pages appeared in six weeks. To concentrate quality signals,
 # only the strongest calculators stay indexable; the rest stay live for visitors but are noindexed and left out of the sitemap.
-KEEP_TOOLS = {"hours-calculator", "tip-calculator", "sales-tax-calculator", "pay-raise-calculator", "ratio-calculator", "days-between-dates",
+KEEP_TOOLS = {  # Dec 2, 2026: cut further to the pages that earned Google impressions before Nov 8, plus the English twins of the German pages
+  "hours-calculator", "tip-calculator", "sales-tax-calculator", "pay-raise-calculator", "ratio-calculator", "days-between-dates",
   "auto-loan-calculator", "unit-converter", "final-grade-calculator", "calorie-calculator", "hourly-to-salary-calculator", "bmi-calculator",
-  "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "loan-calculator",
-  "compound-interest-calculator", "take-home-pay-calculator", "age-calculator", "date-calculator", "gpa-calculator", "grade-calculator",
-  "average-calculator", "scientific-calculator", "fraction-calculator", "discount-calculator", "house-affordability-calculator",
-  "retirement-calculator", "savings-calculator", "time-calculator", "invoice-generator", "emi-calculator", "sip-calculator",
-  "va-disability-calculator", "life-insurance-calculator", "car-insurance-calculator", "home-insurance-calculator",
-  "percent-change-calculator", "tdee-calculator", "word-counter", "days-from-today", "days-until-christmas", "days-until-new-year"}
+  "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "compound-interest-calculator",
+  "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas"}
 def pruned(path):
     if THIN.match(path): return True
-    if path in ("/countdowns/", "/salary-conversions/"): return True
+    if path in ("/countdowns/", "/salary-conversions/", "/home-project-calculators/", "/random-and-game-tools/", "/insurance-calculators/"): return True
     seg = path.strip("/")
     if not seg or "/" in seg: return False
     return (seg in TOOL_SLUGS or seg.startswith("days-until-")) and seg not in KEEP_TOOLS
