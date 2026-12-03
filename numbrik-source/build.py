@@ -126,7 +126,7 @@ def footer():
   <div class="wrap">
     {cols}
     <div><h4>Quick answers</h4><ul><li><a href="/salary-conversions/">Hourly wage to salary chart</a></li><li><a href="/25-an-hour-is-how-much-a-year/">$25 an hour per year</a></li><li><a href="/50000-a-year-is-how-much-an-hour/">$50,000 a year per hour</a></li><li><a href="/countdowns/">Holiday countdowns</a></li><li><a href="/days-until-christmas/">Days until Christmas</a></li><li><a href="/days-from-today/">Days from today</a></li></ul></div>
-    <div><h4>Numbrik</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sitemap/">All pages</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul></div>
+    <div><h4>Numbrik</h4><ul><li><a href="/about/">About</a></li><li><a href="/how-we-calculate/">How we calculate</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sitemap/">All pages</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul></div>
     <p class="legal">© 2026 Numbrik. Results are estimates for planning and are not financial, medical or legal advice.</p>
   </div>
 </footer>
@@ -225,7 +225,7 @@ for t in T:
 <div class="wrap main">
   <main class="content" id="content">
     <h1>{E(t.get("h1", t["name"]))}</h1>
-    <p class="byline">By the <a href="/about/">Numbrik team</a> · Tested against worked examples · Updated <time datetime="{TODAY}">{TODAY_TXT}</time></p>
+    <p class="byline">By the <a href="/about/">Numbrik team</a> · <a href="/how-we-calculate/">Tested against worked examples</a> · Updated <time datetime="{TODAY}">{TODAY_TXT}</time></p>
     <p class="lede">{E(t["lede"])}</p>
     <div class="panel"><div class="panel-body" id="toolBody" data-tool="{t["id"]}"><p class="loading">Loading calculator…</p><noscript><p class="loading">Turn on JavaScript to use this calculator.</p></noscript></div></div>
     {quick}
@@ -323,6 +323,42 @@ simple("/about/", "About Numbrik – Free, Accurate Everyday Calculators", "Numb
 <p>If you find a mistake or a rule that has changed in your country, please <a href="/contact/">contact us</a>. We review every report and update the page.</p>
 <p class="updated">Last updated {TODAY_TXT}.</p>""")
 
+HOW_ROWS = [
+ ("Hours, time card, time to decimal", "Clock times are converted to minutes, overnight shifts roll past midnight, and unpaid breaks are subtracted. Overtime starts at the weekly threshold for the region you choose: 40 hours in the US, under the Fair Labor Standards Act, 44 hours in Ontario and 38 in Australia. The page notes where daily overtime rules also apply."),
+ ("Pay raise, hourly to salary, take-home pay", "Hourly and yearly pay are converted with the hours and weeks you enter (2,080 hours for a standard full-time year). Take-home pay uses the IRS federal tax brackets, standard deduction and FICA rates for the current tax year, plus an estimate of state income tax."),
+ ("Mortgage, auto loan, compound interest", "Loan payments use the standard amortization formula, M = P × r(1 + r)ⁿ ÷ ((1 + r)ⁿ − 1), with monthly compounding. Compound interest adds each period's interest to the balance; taxes, fees and inflation are left out and stated as such."),
+ ("BMI and calorie needs", "BMI is weight in kilograms divided by height in metres squared, with the World Health Organization's adult categories. Calorie needs use the Mifflin-St Jeor equation for resting energy, multiplied by a standard activity factor."),
+ ("Dates, working days and countdowns", "Days are counted on the Gregorian calendar with leap years. Working days exclude weekends and, where the page says so, US federal holidays as observed on weekdays. Countdowns use your device's local date."),
+ ("Percentages, ratios, averages, discounts and sales tax", "Plain arithmetic with the formula printed on each page. Stacked discounts are applied one after another, and tax is added to the price after discounts. Removing tax divides by 1 plus the rate rather than subtracting the percentage."),
+ ("Unit conversions", "Conversion factors from the international definitions, for example 1 inch = 2.54 cm and 1 pound = 453.592 g; kitchen cups use the US cup of 236.588 ml, with the 250 ml metric cup as an option."),
+]
+simple("/how-we-calculate/", "How We Calculate – Numbrik Methods and Sources", "How Numbrik's calculators work: the formulas and official sources behind each result, how every tool is tested, how often data is updated and what results don't include.", "How we calculate", f"""
+<p class="lede">Every Numbrik calculator follows a published method, prints the formula on its page and is tested against worked examples before it goes live. This page explains where our numbers come from, how we check them and what they leave out.</p>
+<h2 id="principles">Our rules</h2>
+<ul><li><strong>Show the method.</strong> Each calculator page has a "How it works" section, the formula, and a worked example produced by the same code as the tool, so the text and the result always agree.</li>
+<li><strong>Use primary sources.</strong> Tax, pay and health rules come from the body that sets them, such as the IRS, the US Department of Labor or the World Health Organization. Average prices and rates come from named, dated studies, listed under Sources on the page that uses them.</li>
+<li><strong>Say what's not included.</strong> If a result leaves something out, such as state income tax, property tax in a mortgage payment, or fees on a loan, the page says so next to the result.</li>
+<li><strong>Estimates are labelled.</strong> Where a result depends on things we can't know, like your insurer or your exact health, we show a range and call it an estimate.</li></ul>
+<h2 id="methods">Methods by calculator</h2>
+<div class="tbl"><table><thead><tr><th>Calculators</th><th>Method</th></tr></thead><tbody>{"".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in HOW_ROWS)}</tbody></table></div>
+<h2 id="testing">How we test</h2>
+<ol><li><strong>Worked examples by hand.</strong> Before a calculator is published, we calculate several cases separately and compare them with the tool's output.</li>
+<li><strong>Reference values.</strong> We check results against published figures, such as the tax owed at a given income in the current IRS brackets, or amortization tables for a known loan.</li>
+<li><strong>Edge cases.</strong> Empty fields, zero, negative numbers, overnight shifts, leap years and very large values must give a sensible answer or a clear message, never a wrong number.</li>
+<li><strong>Phones and computers.</strong> Every page is checked on a 375-pixel-wide phone screen and on desktop.</li>
+<li><strong>After every change.</strong> When a page or a rule changes, the same checks run again before it goes live.</li></ol>
+<h2 id="updates">When data is updated</h2>
+<ul><li><strong>Tax brackets and allowances:</strong> when the IRS, HMRC or another tax authority publishes the new year's figures, usually in the autumn.</li>
+<li><strong>Benefit and pay rates</strong> that change each year, such as cost-of-living adjustments: when the new table is published.</li>
+<li><strong>Average prices and rates</strong> from studies: when the source publishes a new edition. Each page shows the date of its data.</li></ul>
+<h2 id="privacy">Your numbers stay on your device</h2>
+<p>Calculations run in your browser. The values you type are not sent to Numbrik or stored on our servers. A few tools, like the time card, can remember your entries on your own device so you don't have to type them again.</p>
+<h2 id="limits">What our calculators are not</h2>
+<p>Numbrik's results are for planning and learning. They are not financial, tax, legal or medical advice, and they are not quotes from a lender or insurer. For decisions with real consequences, check with a qualified professional or the official source linked on the page.</p>
+<h2 id="corrections">Corrections</h2>
+<p>If you think a result is wrong or a rule has changed, please <a href="/contact/">tell us</a> with the page address and the numbers you entered. We check every report, fix confirmed errors and note the change in the page's "Updated" date.</p>
+<p class="updated">Last updated {TODAY_TXT}.</p>""")
+
 simple("/contact/", "Contact Numbrik – Report an Error or Suggest a Tool", "Contact Numbrik to report an error, suggest a new calculator or ask a question about how a result is worked out.", "Contact us", f"""
 <p class="lede">Found an error, want a new calculator, or have a question about the site? Email us and we'll reply as soon as we can.</p>
 <p class="copyline"><code id="mail">hello@numbrik.com</code><button class="btn" type="button" onclick="var b=this;navigator.clipboard&&navigator.clipboard.writeText('hello@numbrik.com').then(function(){{b.textContent='Copied'}})">Copy email</button></p>
@@ -373,7 +409,7 @@ write("/404.html", head("Page not found | Numbrik", "This page doesn't exist.", 
 
 # sitemap & robots & headers
 EXTRA_URLS = cats.build_cats(globals()) + extra.build(globals()) + extra.build_countdowns(globals()) + days.build_days(globals()) + de.build(globals())
-urls = ["/"] + [f"/{t['slug']}/" for t in T] + EXTRA_URLS + ["/about/", "/contact/", "/privacy-policy/", "/terms/"]
+urls = ["/"] + [f"/{t['slug']}/" for t in T] + EXTRA_URLS + ["/about/", "/how-we-calculate/", "/contact/", "/privacy-policy/", "/terms/"]
 # ---------------- HTML site map ----------------
 def _ul(items): return '<ul class="linklist">' + "".join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n in items) + "</ul>"
 smap = ""

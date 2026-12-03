@@ -245,88 +245,88 @@
 2
 ],
 "/age-calculator/": [
-"f6809a45ba23d4af4c0d729842a07bb5a84cc5d1",
-"2026-11-13",
+"05102a717c170b010d0c67f3377dea88c6fb9b97",
+"2026-12-03",
 2
 ],
 "/auto-loan-calculator/": [
-"bd4551df4daecb537b487cedc63284f053f8ec78",
-"2026-11-13",
+"506adf2b568afefce39367bb039f174962ed7e09",
+"2026-12-03",
 2
 ],
 "/average-calculator/": [
-"50326a82620ee35a33b50a7e08a74f5d4e3df242",
-"2026-11-13",
+"d9c9a8f87d2306a61c3763e53f60fa589b5a9843",
+"2026-12-03",
 2
 ],
 "/bac-calculator/": [
-"494ae48eaf4b4bd4bbe10c6cf83d4308268ea52c",
-"2026-11-13",
+"53f4ec19ccbd9fed03975c82e8120379fc25233b",
+"2026-12-03",
 2
 ],
 "/bmi-calculator/": [
-"048e8ed1558fb19d199dfe57b717fdc851e33b42",
-"2026-11-13",
+"5d76195fc334d1759c9904c25119966cc0c6f8fb",
+"2026-12-03",
 2
 ],
 "/bmr-calculator/": [
-"88e309214348d7f62f682cb5550f022e19d7441d",
-"2026-11-13",
+"3a39c1024945b96cd69fbe69fdc1e3489cebfcca",
+"2026-12-03",
 2
 ],
 "/body-fat-calculator/": [
-"9706956fdbd1daedbf0271520a626da3949891df",
-"2026-11-13",
+"2c33ff0e8f0287275e2e40dc5152b039e8ee8e2b",
+"2026-12-03",
 2
 ],
 "/bra-size-calculator/": [
-"285d7a7456229f77b2ea8ee4fd0a9c9010bb9f61",
-"2026-11-13",
+"73a8bdf7ae5f10f4ccbce8105fb39f989e6db68f",
+"2026-12-03",
 2
 ],
 "/calorie-calculator/": [
-"5e5a0cc2a14bf96cd9a02b61f2f15388d9a0066d",
-"2026-11-13",
+"419d548d8df6a5a2ad4aaa4a7dea53bf1fcbc9c7",
+"2026-12-03",
 2
 ],
 "/calorie-deficit-calculator/": [
-"1b854f8e4c33b4129fcdb5e6f203a28ec814e3b2",
-"2026-11-13",
+"d30c707b5193352aba9a28e67a1d8bc0edc63523",
+"2026-12-03",
 2
 ],
 "/car-insurance-calculator/": [
-"9d10bbc457ccbed35b86cdb24d6df7ea51364ec9",
-"2026-11-21",
+"9c4c128a8e36638977d85f3fb89b3a39a643147b",
+"2026-12-03",
 2
 ],
 "/car-lease-calculator/": [
-"fb7ca6bef4d6947f611874f9198a932343da0c6d",
-"2026-11-13",
+"4c6c0c6ca68be9c7fe800cd54a9354abe15ec8d2",
+"2026-12-03",
 2
 ],
 "/cd-calculator/": [
-"efa7e490caaa48b15264eea26691ab2376644f26",
-"2026-11-13",
+"a4b276f60a7e73f3e0dd2ec2c568a5c6e573da6c",
+"2026-12-03",
 2
 ],
 "/character-counter/": [
-"25a80be03134786ba0fea4bfb57c9571140e77a3",
-"2026-11-13",
+"c8893bfd27a32150638321d70982ea24ad011f91",
+"2026-12-03",
 2
 ],
 "/coin-flip/": [
-"6a360b0e8757c7e08e8c49835cf0b0586ddc8b21",
-"2026-11-13",
+"acc6030dda299afa4b9f065802c1f3b9cae0dc7a",
+"2026-12-03",
 2
 ],
 "/compound-interest-calculator/": [
-"27c82d4574231dfde2d1d4454673555d02ae4116",
-"2026-11-13",
+"ffe7695653e2216aaf08c31e47072ba8ec95e836",
+"2026-12-03",
 2
 ],
 "/concrete-calculator/": [
-"d5249ed465f69a99f766c099196259c031599f89",
-"2026-11-13",
+"f58e1bd936b3eb0aa7c49bac20fdc2f9eb1b6615",
+"2026-12-03",
 2
 ],
 "/contact/": [
@@ -340,8 +340,8 @@
 2
 ],
 "/crypto-tax-calculator/": [
-"8d0a67fa019a58db9428801053c91a523019a1ad",
-"2026-11-13",
+"202ed58c87e2cd0d8ffc3105b414ae2107007d08",
+"2026-12-03",
 2
 ],
 "/date-and-time-calculators/": [
@@ -350,13 +350,13 @@
 2
 ],
 "/date-calculator/": [
-"08e77c374373ab35151be5a77e1b3ded26500ac9",
-"2026-11-13",
+"c3052458770fcc0882b08463ae3a74fff6e95419",
+"2026-12-03",
 2
 ],
 "/days-between-dates/": [
-"eceecacddeb9027470c26275535a2a223bd98560",
-"2026-11-13",
+"e18b4e91c99458d3b0b29a21130b0eb674edc265",
+"2026-12-03",
 2
 ],
 "/days-from-today/": [
@@ -410,113 +410,113 @@
 2
 ],
 "/de/altersrechner/": [
-"3355252ad6af8f47bb0d6c0d3e1c474c51e240ef",
-"2026-12-02",
+"980fa8cec187974379e22fe5d96c18d00d3f3e30",
+"2026-12-03",
 2
 ],
 "/de/bmi-rechner/": [
-"de1d8d025f975806f919ff35d091e5ef9e1210c6",
-"2026-12-02",
+"0b191aeaadd43174dc47de084ba4ce39da3ad9e7",
+"2026-12-03",
 2
 ],
 "/de/dreisatz-rechner/": [
-"9ea8bf8c0a9cfa967f6c06e0be8f58a86259c26e",
-"2026-12-02",
+"dd3f48e5a4851ed6b3d69925b493600f86a8e628",
+"2026-12-03",
 2
 ],
 "/de/durchschnitt-berechnen/": [
-"f22853024a4443b1e54af019662de3557d6f7b5e",
-"2026-12-02",
+"317a544202e4e64ee47ca2073f2293e7cb995225",
+"2026-12-03",
 2
 ],
 "/de/kalorienrechner/": [
-"8670b6710ca0801df38f850a3fa327289d97558c",
-"2026-12-02",
+"c009ab19604192b78cebd95bcca66e218e473470",
+"2026-12-03",
 2
 ],
 "/de/prozentrechner/": [
-"b83691393da1a7b9c94cde11a9768cbf7f9dd4d3",
-"2026-12-02",
+"6254b0873548e930e817ad85066aabcdf33f762e",
+"2026-12-03",
 2
 ],
 "/de/rabattrechner/": [
-"54cb7cf2ec6e5da24ccfa5d3708d4835e1c038dd",
-"2026-12-02",
+"84f3a0bbe42473e59fd19c46a61bf636926f3879",
+"2026-12-03",
 2
 ],
 "/de/tage-zwischen-zwei-daten/": [
-"68dfdf0e9995de38449b2d38ecc79cc8e47896f1",
-"2026-12-02",
+"f9cf9877a4cc600e83c9f243f07ce9f2fd7ce923",
+"2026-12-03",
 2
 ],
 "/de/woerter-zaehlen/": [
-"328a83c560fb6249a0f5371e52f6c19e376d3994",
-"2026-12-02",
+"4c0b86ce6203e2fac1934301bdb00d46767127ff",
+"2026-12-03",
 2
 ],
 "/de/zinseszinsrechner/": [
-"8f23bb67cbce4015b20104a56bf8668a6246abd6",
-"2026-12-02",
+"d1956de034db9445180cf9d461759c86a6040f01",
+"2026-12-03",
 2
 ],
 "/dice-roller/": [
-"12d54fb22eb833d0ee63d71e305e617f33f28c86",
-"2026-11-13",
+"a7a7c01838f82b378220da13b65c74d1e7f75484",
+"2026-12-03",
 2
 ],
 "/discount-calculator/": [
-"228c119b56dd0b25f22887b2e884b15e1a9af08b",
-"2026-11-13",
+"3fec000e1fc0e73e95ba18d259aee9ac3e14dd2f",
+"2026-12-03",
 2
 ],
 "/due-date-calculator/": [
-"006597816b957d4b370391c1784808acbc3d060c",
-"2026-11-13",
+"c55c9a690257e45d781b7cad9e7341735abf8b7d",
+"2026-12-03",
 2
 ],
 "/emi-calculator/": [
-"c7d71379ec423c3b9659dafc2d59b0f99486fcbf",
-"2026-11-18",
+"29216862f5de1ff473d23f8ea9147561d8cef028",
+"2026-12-03",
 2
 ],
 "/final-grade-calculator/": [
-"c92db7eee5bfc6fd8c34bbb50f4b26fde80f4095",
-"2026-11-13",
+"a0ae53d4043bc4e21735f2daf517a5f08604b91e",
+"2026-12-03",
 2
 ],
 "/fraction-calculator/": [
-"de9cd96a755f9b431c5d6abe70f20c507ff5cffa",
-"2026-11-13",
+"0b4d3423b6c267ee9d75f497f4ac8add68eabd64",
+"2026-12-03",
 2
 ],
 "/gas-cost-calculator/": [
-"469918207f6d777d9c36b9aa48536e43d792e214",
-"2026-11-13",
+"41d85b6a097c8664c02832ac32890913b9e39a13",
+"2026-12-03",
 2
 ],
 "/gcf-calculator/": [
-"37234f566f85ab1c5def0f3ac7a0bcb50ac670a6",
-"2026-11-13",
+"53bf44e28438fe8110f4e5a4f889fc949600b592",
+"2026-12-03",
 2
 ],
 "/gpa-calculator/": [
-"d15f699ee2406a89f54b3e5bea216db048c774d5",
-"2026-11-13",
+"8378feab392ae9276e24c68d1ef17e5b8724660a",
+"2026-12-03",
 2
 ],
 "/grade-calculator/": [
-"2ee31739ff6b48db15ee597e555a03fdbeaba78c",
-"2026-11-13",
+"4b8f0a6901f7f3dbbecc15dce2cb2fb6282c7368",
+"2026-12-03",
 2
 ],
 "/gravel-calculator/": [
-"3b41a20ff7ba996a2534f2966c11620e9c842a62",
-"2026-11-13",
+"29cee69e767fd2505e34699f8d6e62962c9628a3",
+"2026-12-03",
 2
 ],
 "/half-birthday-calculator/": [
-"b825f57435f6c4124289ad37e8c5f39d4e81b70e",
-"2026-11-13",
+"7335f642dc4c67c85276ee7387a927a348fa0782",
+"2026-12-03",
 2
 ],
 "/health-calculators/": [
@@ -525,13 +525,13 @@
 2
 ],
 "/height-calculator/": [
-"1a789414c0c8ed1d65cfb760019b370a79dcc2c7",
-"2026-11-13",
+"f9f088edbed397abf5d24228a21dcddb844134a9",
+"2026-12-03",
 2
 ],
 "/home-insurance-calculator/": [
-"9f840dfbff8e9e7f1b74bff733af2b8c61176e4f",
-"2026-11-21",
+"8187a1aa205c61a958d2cb2944db522183648e28",
+"2026-12-03",
 2
 ],
 "/home-project-calculators/": [
@@ -540,23 +540,28 @@
 2
 ],
 "/hourly-to-salary-calculator/": [
-"f919ec440f9846b363167ef3caf76533629f2aa9",
-"2026-11-13",
+"a7b4e0c8861d48816db8b8288f1929b517d6df48",
+"2026-12-03",
 2
 ],
 "/hours-calculator/": [
-"6c926db5b3f8d1c86676a04fb8ad07b2c9e4c72b",
-"2026-11-13",
+"164ea1422b39ed20fe0ea6e5baa819cf4c3f6d3e",
+"2026-12-03",
 2
 ],
 "/house-affordability-calculator/": [
-"0df6b8ee4a177f0e07aa8d45d7240f8d6e520d8f",
-"2026-11-13",
+"20c73deb8537f6e6c8a290b4b2b82d727ff98697",
+"2026-12-03",
+2
+],
+"/how-we-calculate/": [
+"58d953b43535d2d0b13d18537f9d39ae6132bc60",
+"2026-12-03",
 2
 ],
 "/ideal-weight-calculator/": [
-"f473f3d037d329931f9960c7e3bfca7d826a47ad",
-"2026-11-13",
+"22bfcdc448d8768e2da3b357acb89e8aac545c1e",
+"2026-12-03",
 2
 ],
 "/insurance-calculators/": [
@@ -565,48 +570,48 @@
 2
 ],
 "/invoice-generator/": [
-"6d6fb1eb04d83c82204909ec2df4a271c28ebccb",
-"2026-11-18",
+"b6d7b64fe44da89a56f96d25ca1b46bd1df20418",
+"2026-12-03",
 2
 ],
 "/lcm-calculator/": [
-"4d5882fba216bbe0327df71d1f9af7edb1b602b3",
-"2026-11-13",
+"3ed6b7343ef56691717b707305fb502149eafe81",
+"2026-12-03",
 2
 ],
 "/life-insurance-calculator/": [
-"cf3bd607384ae6c2ab31b1198befb7e5e92236ac",
-"2026-11-21",
+"1e6572a312b1606fbba92e7cbba9faf2b16eb916",
+"2026-12-03",
 2
 ],
 "/life-path-number-calculator/": [
-"082e715bae0330551a6dc6ef2f98ed319feceb50",
-"2026-11-13",
+"62a9af3668826114da561fee7b02de9f55be7285",
+"2026-12-03",
 2
 ],
 "/loan-calculator/": [
-"99bcd8b542d281e4f20582edbaab4d32b93a4907",
-"2026-11-13",
+"a065a92c14a553a63805a7a9956f5c4f77ef4ebb",
+"2026-12-03",
 2
 ],
 "/long-division-calculator/": [
-"bffa18a83770273bf956671dec393ae71361b98a",
-"2026-11-13",
+"92b7efdcc5c8da42a91651c113fc756e03135794",
+"2026-12-03",
 2
 ],
 "/love-calculator/": [
-"38c7c432235174db2b5fda6d14cb0a8b8bfbf080",
-"2026-11-13",
+"2a67956c4e2ba2df3bff155856b50664f51f2153",
+"2026-12-03",
 2
 ],
 "/macro-calculator/": [
-"2c27dc1b690252a83f25720705fdcd40bffd1ffc",
-"2026-11-13",
+"631d652edea97e9cbbe98d86abcb78919fd1d3b1",
+"2026-12-03",
 2
 ],
 "/margin-calculator/": [
-"0b51398fd055aaa83dc64c3c734fc4b8f35577d1",
-"2026-11-13",
+"de6e52a7101af3c7b522f022450877e45faeab8c",
+"2026-12-03",
 2
 ],
 "/math-calculators/": [
@@ -615,8 +620,8 @@
 2
 ],
 "/military-time-converter/": [
-"94f10c22c6e3dcc5250dd84cf1be99d2645bcda1",
-"2026-11-13",
+"aad991340999de6bf1633bb59e80f1dfa653e994",
+"2026-12-03",
 2
 ],
 "/money-calculators/": [
@@ -625,53 +630,53 @@
 2
 ],
 "/mortgage-calculator/": [
-"0ac97f6fab3c96063825ccd40f1551a1b790a063",
-"2026-11-13",
+"23397e3cbd8fb80d5bd2f927b10a437f0ec92f55",
+"2026-12-03",
 2
 ],
 "/mulch-calculator/": [
-"398ed62d38bc8c616e9154630beb5fd1e31ddec1",
-"2026-11-13",
+"f7a7675ca3f1aac46e4f3092e8de7e84874b67db",
+"2026-12-03",
 2
 ],
 "/one-rep-max-calculator/": [
-"bfe43c4f6aaece202fb0c937aa7aa2fab36b2271",
-"2026-11-13",
+"8ee61db4a43413cbf48fc3a1c31023de740325ff",
+"2026-12-03",
 2
 ],
 "/pace-calculator/": [
-"d244a6fd8cf82541da9495700059cf6dcaa1e3f6",
-"2026-11-13",
+"c75ceba3834647eb72ea8ad38196053d1618f7c8",
+"2026-12-03",
 2
 ],
 "/paint-calculator/": [
-"d074f00907302714a870633118e6e454aad5c769",
-"2026-11-13",
+"431940bfa4764168adb0424c7b340a41d5bfb74e",
+"2026-12-03",
 2
 ],
 "/password-generator/": [
-"e6109ff3c6e649f2b7eb1f2ce96b87142d1396ed",
-"2026-11-13",
+"a979f6da6638aa0b2f423749ff29842b792168bc",
+"2026-12-03",
 2
 ],
 "/pay-raise-calculator/": [
-"3800a6a1d6d3e419d2f5edd595a769cdab336542",
-"2026-11-13",
+"8a1d20dddad78a1bda6417da6981b77c615a317a",
+"2026-12-03",
 2
 ],
 "/percent-change-calculator/": [
-"e89c118a35ee0eeed23948bb2fed7341fc90ba67",
-"2026-11-13",
+"4d1a977a4206374864a8882b63652ee617d06c85",
+"2026-12-03",
 2
 ],
 "/percentage-calculator/": [
-"8b41326c22de4dc6daa5fd6b52a49d3ab3b522e4",
-"2026-11-13",
+"a07ca8bce57697cacf014009b5bfe6f8662d01f0",
+"2026-12-03",
 2
 ],
 "/period-calculator/": [
-"c02ceef5340a41b62235d43d397fed21be7e5bca",
-"2026-11-13",
+"1680def93d50194a2a6648d357f70bc6f0018f06",
+"2026-12-03",
 2
 ],
 "/privacy-policy/": [
@@ -680,13 +685,13 @@
 2
 ],
 "/protein-calculator/": [
-"2dd10f05e12db1313af6df05fc81020939edd78e",
-"2026-11-13",
+"334002eb208e19b11ba13661327465a587173f27",
+"2026-12-03",
 2
 ],
 "/quadratic-formula-calculator/": [
-"27269bc8913fbccfbdd1cd36a6e6dd7fad7cbff3",
-"2026-11-13",
+"3e15198e818cd1f099a5d31f747a684197390ee2",
+"2026-12-03",
 2
 ],
 "/random-and-game-tools/": [
@@ -695,43 +700,43 @@
 2
 ],
 "/random-number-generator/": [
-"c8d5658102844a7ced744217bdcf0589357c620b",
-"2026-11-13",
+"fe3f6921ee4cd10e752a40e55d81786617792ec5",
+"2026-12-03",
 2
 ],
 "/ratio-calculator/": [
-"a4bd2511ec8446ebb26c0e498bd55acd7ae5881b",
-"2026-11-13",
+"975c0e59e9486b49738a82e63fac6fd715fe3c6b",
+"2026-12-03",
 2
 ],
 "/rent-vs-buy-calculator/": [
-"68e344607d904ec1cde0e9d31398be1a8eb2ace1",
-"2026-11-13",
+"60916dd65b526d36b932dad08dfceb36e74fee28",
+"2026-12-03",
 2
 ],
 "/retirement-calculator/": [
-"c66ac918abb51d3bda48f675da5feba6b7bbcba9",
-"2026-11-13",
+"39da214216b652e8150346b32161f67c86294bd1",
+"2026-12-03",
 2
 ],
 "/right-triangle-calculator/": [
-"8ee785c5fb6e7d5c9a831a2599b7e3ac8aa1369b",
-"2026-11-13",
+"3fc2651b6ba5a726c7d17186f8106fd1ff3f557f",
+"2026-12-03",
 2
 ],
 "/rmd-calculator/": [
-"40d5f54b244e567765eb7c56546e375796a66c05",
-"2026-11-13",
+"71b09692753406e69c1e031ed1586cc2b9f26cb3",
+"2026-12-03",
 2
 ],
 "/roman-numeral-converter/": [
-"b146d1fcf873c1c6f52c93a9156c8a0a913fe922",
-"2026-11-13",
+"9d383b17452cbf347b9f310dceb8d2e07f590643",
+"2026-12-03",
 2
 ],
 "/rounding-calculator/": [
-"c7f29b181b914ec023b618d5305f5f77e3df7204",
-"2026-11-13",
+"ed0d9c9c958704940e6c05a3aac1dc70399a610d",
+"2026-12-03",
 2
 ],
 "/salary-conversions/": [
@@ -740,38 +745,38 @@
 2
 ],
 "/sales-tax-calculator/": [
-"5f6f04637433cd7183325587f250246e52a3ed8f",
-"2026-11-13",
+"90776a020203067bb2da1693c9e5584a4872993b",
+"2026-12-03",
 2
 ],
 "/save-our-homes-calculator/": [
-"63f96c7a3d0bd1f81ae7512eeb41c5e73e6ec284",
-"2026-11-13",
+"73b7798750a775088d3ad8d4dcf0d20553f2067a",
+"2026-12-03",
 2
 ],
 "/savings-calculator/": [
-"c8d5f97d8e0bd57f515697404e35b54dee45a02a",
-"2026-11-13",
+"705b95759aa5714e1ae392a8b6bce8552a2471de",
+"2026-12-03",
 2
 ],
 "/scientific-calculator/": [
-"0aa673de8c786ca39c1104a5605ac29fdf0dffaf",
-"2026-11-13",
+"a291b1b34dc595f568890cdb719a8b8404845e04",
+"2026-12-03",
 2
 ],
 "/shoe-size-converter/": [
-"6e253291aafadfa162b285870ffa3a559be10aaf",
-"2026-11-13",
+"ebc8db57228fbbcc7248888715803838b4937017",
+"2026-12-03",
 2
 ],
 "/simple-interest-calculator/": [
-"b382660192609e31445708dada88fa4f8b2959ca",
-"2026-11-13",
+"86e488ea0c099f101be7015529b6179d804c9930",
+"2026-12-03",
 2
 ],
 "/sip-calculator/": [
-"030a72dc5b01e1643c19d5b55bd819257d4ae437",
-"2026-11-18",
+"cc35f17c1abb49cb5117193fd68694e816bd7f9c",
+"2026-12-03",
 2
 ],
 "/sitemap/": [
@@ -780,28 +785,28 @@
 2
 ],
 "/sleep-calculator/": [
-"b6272d728170a6451ccb97b2908c49fcf0073815",
-"2026-11-13",
+"e5081ab6b3aa3dcf11b7e8b8e075da07db9e5dc2",
+"2026-12-03",
 2
 ],
 "/slope-calculator/": [
-"f06500114dd1df5df449b308191a22d62803b47f",
-"2026-11-13",
+"c4c0cf4c465ef00f366a029e7f0f08b5adfa1f07",
+"2026-12-03",
 2
 ],
 "/square-footage-calculator/": [
-"7e4dcb41d8ff256d8f2febf27546c5ac60e21c03",
-"2026-11-13",
+"ed12030dc853ce9c94b0bd4b1d05037dde4cb0f6",
+"2026-12-03",
 2
 ],
 "/stair-calculator/": [
-"88fd2332b022846d7238fcd6eb6676f6b89c3dda",
-"2026-11-13",
+"046ba70a0fc7d32fc0fa72e8c26444439466a32e",
+"2026-12-03",
 2
 ],
 "/standard-deviation-calculator/": [
-"3412db23a8a988ea52baddee6259ba23a9246d48",
-"2026-11-13",
+"97600decda4ce2f22f55802504a92930dfa3bc8c",
+"2026-12-03",
 2
 ],
 "/student-calculators/": [
@@ -810,18 +815,18 @@
 2
 ],
 "/student-loan-calculator/": [
-"877e5e0725f3b977526b957bd98accd9320ff87b",
-"2026-11-13",
+"36c1f7bba027b5fab3ee43bd7994c8e3fa09e3f2",
+"2026-12-03",
 2
 ],
 "/take-home-pay-calculator/": [
-"22ac53523cd9f527a97a008d17a6ad8599011167",
-"2026-11-13",
+"0118641f0e91be2701808680aeb888a5337e61ae",
+"2026-12-03",
 2
 ],
 "/tdee-calculator/": [
-"c8f265ca9aa59dc98c1d3990ee3f23ea1ff90b96",
-"2026-11-13",
+"901d8fa84f50371977309641f410302f222ad446",
+"2026-12-03",
 2
 ],
 "/terms/": [
@@ -830,58 +835,58 @@
 2
 ],
 "/tile-calculator/": [
-"cc2dd06f03e0f765ffb9457f0bc28173ea2adc20",
-"2026-11-13",
+"dcc1f570a52e1ad5ef4a5ef05c074b18835827cd",
+"2026-12-03",
 2
 ],
 "/time-calculator/": [
-"afe8a28205bc6d373ad179b78e395e11c452ba09",
-"2026-11-18",
+"d2a4724628dc55b86cd8bb65fc22243971302367",
+"2026-12-03",
 2
 ],
 "/time-card-calculator/": [
-"32bfa018215b6b541a2f42bfa984c427bf2cc4af",
-"2026-11-13",
+"7076043f6f3100257add5ce53061959c4ae89090",
+"2026-12-03",
 2
 ],
 "/time-to-decimal-calculator/": [
-"6f7b749c9aa41ed7a442eae1a1b117e11c287198",
-"2026-11-13",
+"c3eaa343fbca2f56c1a48002602a6100541631d3",
+"2026-12-03",
 2
 ],
 "/time-zone-converter/": [
-"1abc6f38ef9acf5d1a7e07934ac63d101205c92b",
-"2026-11-13",
+"bbc85f3d65b683aba6f208b927593f5101218ee0",
+"2026-12-03",
 2
 ],
 "/tip-calculator/": [
-"18f2d393fc7aea798e80c7861217d2542bc4d81f",
-"2026-11-13",
+"97cf0e12901db4d1d74afb3a417acba8deb6400d",
+"2026-12-03",
 2
 ],
 "/turkey-calculator/": [
-"16849b70fce2d7609fe08dfcc8095491cb4f1c2a",
-"2026-11-13",
+"0dd82016e2a2c7436f63e6ac2c72a3a1662a80df",
+"2026-12-03",
 2
 ],
 "/unit-converter/": [
-"168386a19aa56c296dc4df4c79dc7dd1a26318df",
-"2026-11-13",
+"50cd134befca8e2aadeb51c9f21098bb35ea77e7",
+"2026-12-03",
 2
 ],
 "/va-disability-calculator/": [
-"59ecbe5d3cd6b01c44cc7bb52c68fdc0cd6f4520",
-"2026-11-18",
+"931bc21da63787b6ca986349a4aef81fb2880ccf",
+"2026-12-03",
 2
 ],
 "/water-intake-calculator/": [
-"307b7d07cc94143d57a4530359730c02a1687aea",
-"2026-11-13",
+"30bc9e133d8a34795d6812b917a129601264ebc7",
+"2026-12-03",
 2
 ],
 "/word-counter/": [
-"d84f98bcc1295ca9dc60ce4ce5f483817c87a5b4",
-"2026-11-13",
+"054544b52d86030901f90b8dc14cb5c3cdd93925",
+"2026-12-03",
 2
 ],
 "/work-and-pay-calculators/": [
@@ -890,13 +895,13 @@
 2
 ],
 "/working-days-calculator/": [
-"97fe1ac9979f435965dfdd6df4f7da5ba1e17a13",
-"2026-11-13",
+"cb4e855892585bcd3a09d4384650138bd759591f",
+"2026-12-03",
 2
 ],
 "/z-score-calculator/": [
-"127f455368dba776403c1cb64495b5fd8607c0b4",
-"2026-11-13",
+"b05e089017db028ccdab0e1fa9c110b3469bf1d9",
+"2026-12-03",
 2
 ]
 }

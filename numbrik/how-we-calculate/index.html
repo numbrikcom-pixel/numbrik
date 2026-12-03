@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5H3XBXGMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
+  gtag('js', new Date());
+  gtag('config', 'G-K5H3XBXGMP');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How We Calculate – Numbrik Methods and Sources</title>
+<meta name="description" content="How Numbrik&#x27;s calculators work: the formulas and official sources behind each result, how every tool is tested, how often data is updated and what results don&#x27;t include.">
+<link rel="canonical" href="https://numbrik.com/how-we-calculate/">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#2340C9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numbrik">
+<meta property="og:title" content="How We Calculate – Numbrik Methods and Sources">
+<meta property="og:description" content="How Numbrik&#x27;s calculators work: the formulas and official sources behind each result, how every tool is tested, how often data is updated and what results don&#x27;t include.">
+<meta property="og:url" content="https://numbrik.com/how-we-calculate/">
+<meta name="p:domain_verify" content="bdbcdb1eef06ada639138c860f695933">
+<meta property="og:image" content="https://numbrik.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How We Calculate – Numbrik Methods and Sources">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/bricolage-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=080caaabd9">
+<script>try{var t=JSON.parse(localStorage.getItem('nb_theme'));if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6519470736644184" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How We Calculate – Numbrik Methods and Sources", "url": "https://numbrik.com/how-we-calculate/", "description": "How Numbrik's calculators work: the formulas and official sources behind each result, how every tool is tested, how often data is updated and what results don't include.", "isPartOf": {"@type": "WebSite", "name": "Numbrik", "url": "https://numbrik.com/"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Numbrik home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><rect x="5" y="5" width="22" height="22" rx="4" fill="none" stroke="var(--accent-ink)" stroke-opacity=".28" stroke-width="1.5"/><path d="M9.5 23V9h3l7 9.2V9h3v14h-3l-7-9.2V23z" fill="var(--accent-ink)"/></svg><b>Numbrik</b></a>
+    <div class="search" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search calculators: overtime, GPA, mortgage…" aria-label="Search calculators" autocomplete="off">
+      <div class="qres" id="qres" hidden></div>
+    </div>
+    <label class="region">Region
+      <select id="region" aria-label="Region">
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="AU">Australia</option>
+        <option value="UK">United Kingdom</option>
+        <option value="NL">Netherlands</option>
+      </select>
+    </label>
+    <button type="button" class="theme" id="themeBtn" aria-label="Switch between light and dark mode">
+      <svg class="sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span id="themeLabel">Light</span>
+    </button>
+  </div>
+</header>
+<main id="content" class="wrap page"><h1>How we calculate</h1>
+<p class="lede">Every Numbrik calculator follows a published method, prints the formula on its page and is tested against worked examples before it goes live. This page explains where our numbers come from, how we check them and what they leave out.</p>
+<h2 id="principles">Our rules</h2>
+<ul><li><strong>Show the method.</strong> Each calculator page has a "How it works" section, the formula, and a worked example produced by the same code as the tool, so the text and the result always agree.</li>
+<li><strong>Use primary sources.</strong> Tax, pay and health rules come from the body that sets them, such as the IRS, the US Department of Labor or the World Health Organization. Average prices and rates come from named, dated studies, listed under Sources on the page that uses them.</li>
+<li><strong>Say what's not included.</strong> If a result leaves something out, such as state income tax, property tax in a mortgage payment, or fees on a loan, the page says so next to the result.</li>
+<li><strong>Estimates are labelled.</strong> Where a result depends on things we can't know, like your insurer or your exact health, we show a range and call it an estimate.</li></ul>
+<h2 id="methods">Methods by calculator</h2>
+<div class="tbl"><table><thead><tr><th>Calculators</th><th>Method</th></tr></thead><tbody><tr><td>Hours, time card, time to decimal</td><td>Clock times are converted to minutes, overnight shifts roll past midnight, and unpaid breaks are subtracted. Overtime starts at the weekly threshold for the region you choose: 40 hours in the US, under the Fair Labor Standards Act, 44 hours in Ontario and 38 in Australia. The page notes where daily overtime rules also apply.</td></tr><tr><td>Pay raise, hourly to salary, take-home pay</td><td>Hourly and yearly pay are converted with the hours and weeks you enter (2,080 hours for a standard full-time year). Take-home pay uses the IRS federal tax brackets, standard deduction and FICA rates for the current tax year, plus an estimate of state income tax.</td></tr><tr><td>Mortgage, auto loan, compound interest</td><td>Loan payments use the standard amortization formula, M = P × r(1 + r)ⁿ ÷ ((1 + r)ⁿ − 1), with monthly compounding. Compound interest adds each period&#x27;s interest to the balance; taxes, fees and inflation are left out and stated as such.</td></tr><tr><td>BMI and calorie needs</td><td>BMI is weight in kilograms divided by height in metres squared, with the World Health Organization&#x27;s adult categories. Calorie needs use the Mifflin-St Jeor equation for resting energy, multiplied by a standard activity factor.</td></tr><tr><td>Dates, working days and countdowns</td><td>Days are counted on the Gregorian calendar with leap years. Working days exclude weekends and, where the page says so, US federal holidays as observed on weekdays. Countdowns use your device&#x27;s local date.</td></tr><tr><td>Percentages, ratios, averages, discounts and sales tax</td><td>Plain arithmetic with the formula printed on each page. Stacked discounts are applied one after another, and tax is added to the price after discounts. Removing tax divides by 1 plus the rate rather than subtracting the percentage.</td></tr><tr><td>Unit conversions</td><td>Conversion factors from the international definitions, for example 1 inch = 2.54 cm and 1 pound = 453.592 g; kitchen cups use the US cup of 236.588 ml, with the 250 ml metric cup as an option.</td></tr></tbody></table></div>
+<h2 id="testing">How we test</h2>
+<ol><li><strong>Worked examples by hand.</strong> Before a calculator is published, we calculate several cases separately and compare them with the tool's output.</li>
+<li><strong>Reference values.</strong> We check results against published figures, such as the tax owed at a given income in the current IRS brackets, or amortization tables for a known loan.</li>
+<li><strong>Edge cases.</strong> Empty fields, zero, negative numbers, overnight shifts, leap years and very large values must give a sensible answer or a clear message, never a wrong number.</li>
+<li><strong>Phones and computers.</strong> Every page is checked on a 375-pixel-wide phone screen and on desktop.</li>
+<li><strong>After every change.</strong> When a page or a rule changes, the same checks run again before it goes live.</li></ol>
+<h2 id="updates">When data is updated</h2>
+<ul><li><strong>Tax brackets and allowances:</strong> when the IRS, HMRC or another tax authority publishes the new year's figures, usually in the autumn.</li>
+<li><strong>Benefit and pay rates</strong> that change each year, such as cost-of-living adjustments: when the new table is published.</li>
+<li><strong>Average prices and rates</strong> from studies: when the source publishes a new edition. Each page shows the date of its data.</li></ul>
+<h2 id="privacy">Your numbers stay on your device</h2>
+<p>Calculations run in your browser. The values you type are not sent to Numbrik or stored on our servers. A few tools, like the time card, can remember your entries on your own device so you don't have to type them again.</p>
+<h2 id="limits">What our calculators are not</h2>
+<p>Numbrik's results are for planning and learning. They are not financial, tax, legal or medical advice, and they are not quotes from a lender or insurer. For decisions with real consequences, check with a qualified professional or the official source linked on the page.</p>
+<h2 id="corrections">Corrections</h2>
+<p>If you think a result is wrong or a rule has changed, please <a href="/contact/">tell us</a> with the page address and the numbers you entered. We check every report, fix confirmed errors and note the change in the page's "Updated" date.</p>
+<p class="updated">Last updated October 31, 2026.</p></main><footer>
+  <div class="wrap">
+    <div><h4><a href="/work-and-pay-calculators/">Work &amp; pay</a></h4><ul><li><a href="/time-card-calculator/">Time Card Calculator</a></li><li><a href="/hours-calculator/">Hours Calculator</a></li><li><a href="/hourly-to-salary-calculator/">Hourly to Salary Calculator</a></li><li><a href="/take-home-pay-calculator/">Take-Home Pay Calculator</a></li><li><a href="/pay-raise-calculator/">Pay Raise Calculator</a></li><li><a href="/time-to-decimal-calculator/">Time to Decimal Calculator</a></li><li><a href="/invoice-generator/">Invoice Generator</a></li></ul></div><div><h4><a href="/money-calculators/">Money</a></h4><ul><li><a href="/tip-calculator/">Tip Calculator</a></li><li><a href="/percentage-calculator/">Percentage Calculator</a></li><li><a href="/mortgage-calculator/">Mortgage &amp; Loan Calculator</a></li><li><a href="/auto-loan-calculator/">Auto Loan Calculator</a></li><li><a href="/compound-interest-calculator/">Compound Interest Calculator</a></li><li><a href="/sales-tax-calculator/">Sales Tax Calculator</a></li><li><a href="/cd-calculator/">CD Calculator</a></li><li><a href="/save-our-homes-calculator/">Save Our Homes Calculator</a></li><li><a href="/discount-calculator/">Discount Calculator</a></li><li><a href="/simple-interest-calculator/">Simple Interest Calculator</a></li><li><a href="/margin-calculator/">Margin Calculator</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator</a></li><li><a href="/rmd-calculator/">RMD Calculator</a></li><li><a href="/loan-calculator/">Loan Calculator</a></li><li><a href="/house-affordability-calculator/">House Affordability Calculator</a></li><li><a href="/car-lease-calculator/">Car Lease Calculator</a></li><li><a href="/retirement-calculator/">Retirement Calculator</a></li><li><a href="/savings-calculator/">Savings Calculator</a></li><li><a href="/student-loan-calculator/">Student Loan Calculator</a></li><li><a href="/rent-vs-buy-calculator/">Rent vs Buy Calculator</a></li><li><a href="/crypto-tax-calculator/">Crypto Tax Calculator</a></li><li><a href="/va-disability-calculator/">VA Disability Calculator</a></li><li><a href="/emi-calculator/">EMI Calculator</a></li><li><a href="/sip-calculator/">SIP Calculator</a></li></ul></div><div><h4><a href="/insurance-calculators/">Insurance</a></h4><ul><li><a href="/life-insurance-calculator/">Life Insurance Calculator</a></li><li><a href="/car-insurance-calculator/">Car Insurance Calculator</a></li><li><a href="/home-insurance-calculator/">Home Insurance Calculator</a></li></ul></div><div><h4><a href="/health-calculators/">Health</a></h4><ul><li><a href="/bmi-calculator/">BMI Calculator</a></li><li><a href="/calorie-calculator/">Calorie Calculator</a></li><li><a href="/sleep-calculator/">Sleep Calculator</a></li><li><a href="/due-date-calculator/">Due Date Calculator</a></li><li><a href="/body-fat-calculator/">Body Fat Calculator</a></li><li><a href="/bmr-calculator/">BMR Calculator</a></li><li><a href="/protein-calculator/">Protein Calculator</a></li><li><a href="/one-rep-max-calculator/">One Rep Max Calculator</a></li><li><a href="/macro-calculator/">Macro Calculator</a></li><li><a href="/pace-calculator/">Pace Calculator</a></li><li><a href="/water-intake-calculator/">Water Intake Calculator</a></li><li><a href="/tdee-calculator/">TDEE Calculator</a></li><li><a href="/ideal-weight-calculator/">Ideal Weight Calculator</a></li><li><a href="/period-calculator/">Period &amp; Ovulation Calculator</a></li><li><a href="/height-calculator/">Height Calculator</a></li><li><a href="/calorie-deficit-calculator/">Calorie Deficit Calculator</a></li><li><a href="/bac-calculator/">BAC Calculator</a></li></ul></div><div><h4><a href="/student-calculators/">Students</a></h4><ul><li><a href="/gpa-calculator/">GPA Calculator</a></li><li><a href="/lcm-calculator/">LCM Calculator</a></li><li><a href="/gcf-calculator/">GCF Calculator</a></li><li><a href="/grade-calculator/">Grade Calculator</a></li><li><a href="/final-grade-calculator/">Final Grade Calculator</a></li><li><a href="/word-counter/">Word Counter</a></li><li><a href="/character-counter/">Character Counter</a></li></ul></div><div><h4><a href="/math-calculators/">Math</a></h4><ul><li><a href="/scientific-calculator/">Scientific Calculator</a></li><li><a href="/fraction-calculator/">Fraction Calculator</a></li><li><a href="/standard-deviation-calculator/">Standard Deviation Calculator</a></li><li><a href="/ratio-calculator/">Ratio Calculator</a></li><li><a href="/slope-calculator/">Slope Calculator</a></li><li><a href="/average-calculator/">Average Calculator</a></li><li><a href="/right-triangle-calculator/">Right Triangle Calculator</a></li><li><a href="/quadratic-formula-calculator/">Quadratic Formula Calculator</a></li><li><a href="/long-division-calculator/">Long Division Calculator</a></li><li><a href="/z-score-calculator/">Z-Score Calculator</a></li><li><a href="/rounding-calculator/">Rounding Calculator</a></li><li><a href="/percent-change-calculator/">Percent Change Calculator</a></li></ul></div><div><h4><a href="/date-and-time-calculators/">Dates &amp; time</a></h4><ul><li><a href="/age-calculator/">Age Calculator</a></li><li><a href="/days-between-dates/">Days Between Dates</a></li><li><a href="/half-birthday-calculator/">Half Birthday Calculator</a></li><li><a href="/military-time-converter/">Military Time Converter</a></li><li><a href="/working-days-calculator/">Working Days in a Year</a></li><li><a href="/time-zone-converter/">Time Zone Converter</a></li><li><a href="/date-calculator/">Date Calculator</a></li><li><a href="/time-calculator/">Time Calculator</a></li></ul></div><div><h4><a href="/home-project-calculators/">Home</a></h4><ul><li><a href="/square-footage-calculator/">Square Footage Calculator</a></li><li><a href="/concrete-calculator/">Concrete Calculator</a></li><li><a href="/paint-calculator/">Paint Calculator</a></li><li><a href="/mulch-calculator/">Mulch Calculator</a></li><li><a href="/turkey-calculator/">Turkey Calculator</a></li><li><a href="/tile-calculator/">Tile Calculator</a></li><li><a href="/gravel-calculator/">Gravel Calculator</a></li><li><a href="/stair-calculator/">Stair Calculator</a></li></ul></div><div><h4>Converters</h4><ul><li><a href="/unit-converter/">Unit Converter</a></li><li><a href="/shoe-size-converter/">Shoe Size Converter</a></li><li><a href="/roman-numeral-converter/">Roman Numeral Converter</a></li><li><a href="/bra-size-calculator/">Bra Size Calculator</a></li></ul></div><div><h4><a href="/random-and-game-tools/">Fun</a></h4><ul><li><a href="/dice-roller/">Dice Roller</a></li><li><a href="/random-number-generator/">Random Number Generator</a></li><li><a href="/coin-flip/">Coin Flip</a></li><li><a href="/password-generator/">Password Generator</a></li><li><a href="/love-calculator/">Love Calculator</a></li><li><a href="/life-path-number-calculator/">Life Path Number Calculator</a></li></ul></div>
+    <div><h4>Quick answers</h4><ul><li><a href="/salary-conversions/">Hourly wage to salary chart</a></li><li><a href="/25-an-hour-is-how-much-a-year/">$25 an hour per year</a></li><li><a href="/50000-a-year-is-how-much-an-hour/">$50,000 a year per hour</a></li><li><a href="/countdowns/">Holiday countdowns</a></li><li><a href="/days-until-christmas/">Days until Christmas</a></li><li><a href="/days-from-today/">Days from today</a></li></ul></div>
+    <div><h4>Numbrik</h4><ul><li><a href="/about/">About</a></li><li><a href="/how-we-calculate/">How we calculate</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sitemap/">All pages</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul></div>
+    <p class="legal">© 2026 Numbrik. Results are estimates for planning and are not financial, medical or legal advice.</p>
+  </div>
+</footer>
+<script src="/assets/js/core.js?v=6da510e8af" defer></script>
+</body>
+</html>
