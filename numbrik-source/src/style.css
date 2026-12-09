@@ -293,3 +293,5 @@ body.embed .panel{margin:0}
 /* QR code generator */
 .qrbox{display:flex;justify-content:center;margin:12px 0}.qrbox canvas{width:min(100%,300px);height:auto;image-rendering:pixelated;border-radius:8px;box-shadow:0 0 0 1px var(--line,#ddd)}
 input[type=color]{height:44px;padding:4px;width:100%}
+
+.resbtns{display:inline-flex;gap:8px;flex-wrap:wrap}

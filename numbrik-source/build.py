@@ -272,9 +272,15 @@ home_ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "name": "Numbrik", "url": DOMAIN + "/"},
     {"@type": "Organization", "name": "Numbrik", "url": DOMAIN + "/", "logo": DOMAIN + "/apple-touch-icon.png"}]}
 cat_html = ""
+# Dec 9, 2026: the homepage links straight to the indexable calculators only, so Google's strongest page passes its weight
+# to them; every other tool is one click away on its category page.
 for cat in ORDER:
-    cat_html += f'<section>{cats.cat_label(cat, "h2")}<div class="cards">{"".join(card(t) for t in T if t["cat"] == cat)}</div></section>'
-pop = "".join(f'<a href="/{BYID[i]["slug"]}/">{E(BYID[i]["short"])}</a>' for i in ["timecard", "gpa", "loan", "calorie", "hours", "age"])
+    _k = [t for t in T if t["cat"] == cat and t["slug"] in KEEP_TOOLS]
+    if not _k: continue
+    _n = sum(1 for t in T if t["cat"] == cat) - len(_k)
+    _more = f'<p class="more"><a href="/{cats.CATS[cat][0]}/">All {E(cat.lower())} calculators ({_n} more)</a></p>' if _n and cat in cats.CATS and not pruned(f"/{cats.CATS[cat][0]}/") else ""
+    cat_html += f'<section>{cats.cat_label(cat, "h2")}<div class="cards">{"".join(card(t) for t in _k)}</div>{_more}</section>'
+pop = "".join(f'<a href="/{BYID[i]["slug"]}/">{E(BYID[i]["short"])}</a>' for i in ["hours", "tip", "salestax", "percent", "loan", "qr"] if i in BYID)
 home = head("Free Online Calculator & Everyday Calculators | Numbrik",
             "Free online calculator with scientific functions, plus calculators for pay, loans, grades, health, dates and conversions. Results update as you type.", "/", home_ld) + f"""
 <main id="content">
@@ -287,8 +293,7 @@ home = head("Free Online Calculator & Everyday Calculators | Numbrik",
   </section>
   <div class="wrap home-cats">{cat_html}</div>
   <section class="wrap home-cats" aria-label="Quick answers"><section><h2>Quick answers</h2><div class="cards">
-<a class="card" href="/salary-conversions/"><small>Pay</small><b>Hourly wage to salary chart</b><span>$10 to $60 an hour and $30,000 to $150,000 a year, with take-home pay.</span></a>
-<a class="card" href="/countdowns/"><small>Dates</small><b>Holiday countdowns</b><span>Live countdowns to Christmas, Thanksgiving, Memorial Day and 22 more.</span></a>
+<a class="card" href="/days-until-christmas/"><small>Dates</small><b>How many days until Christmas?</b><span>A live countdown to December 25, in days, weeks and hours.</span></a>
 <a class="card" href="/days-from-today/"><small>Dates</small><b>Days from today</b><span>The date 30, 60, 90 or any number of days from today.</span></a>
 </div></section></section>
   <section class="wrap why" aria-label="Why Numbrik">
@@ -411,7 +416,7 @@ simple("/terms/", "Terms of Use – Numbrik Calculators", "The terms for using N
 # 404
 write("/404.html", head("Page not found | Numbrik", "This page doesn't exist.", "/404.html", noindex=True) + f"""
 <main id="content" class="wrap page"><h1>We couldn't find that page</h1><p class="lede">The address may be mistyped, or the page may have moved. Try the search at the top, or pick a popular calculator:</p>
-<div class="cards">{"".join(card(BYID[i]) for i in ["timecard","gpa","loan","calorie"])}</div><p><a href="/">Go to the homepage</a></p></main>""" + footer())
+<div class="cards">{"".join(card(BYID[i]) for i in ["hours","tip","loan","calorie"])}</div><p><a href="/">Go to the homepage</a></p></main>""" + footer())
 
 # sitemap & robots & headers
 EXTRA_URLS = cats.build_cats(globals()) + extra.build(globals()) + extra.build_countdowns(globals()) + days.build_days(globals()) + de.build(globals())
