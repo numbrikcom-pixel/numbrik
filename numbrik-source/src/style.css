@@ -289,3 +289,7 @@ body.embed .panel{margin:0}
 .iv-tot{margin:14px 0 0 auto;max-width:280px}.iv-tot div{display:flex;justify-content:space-between;padding:3px 0}.iv-tot dd{margin:0}.iv-grand{border-top:2px solid #111;font-weight:700;font-size:16px;margin-top:4px;padding-top:6px!important}
 .iv-notes{margin-top:18px;color:#444}
 @media print{body.print-invoice *{visibility:hidden!important}body.print-invoice #invPrev,body.print-invoice #invPrev *{visibility:visible!important}body.print-invoice #invPrev{position:absolute;left:0;top:0;width:100%;border:0;margin:0}}
+
+/* QR code generator */
+.qrbox{display:flex;justify-content:center;margin:12px 0}.qrbox canvas{width:min(100%,300px);height:auto;image-rendering:pixelated;border-radius:8px;box-shadow:0 0 0 1px var(--line,#ddd)}
+input[type=color]{height:44px;padding:4px;width:100%}

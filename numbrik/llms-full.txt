@@ -1544,6 +1544,24 @@ EU band = 70 + (US band − 32) ÷ 2 × 5
 
 Example: Underbust 31.5 in rounds to a 32 band. Bust 36 in: 36 − 32 = 4 inches = D cup. Your size is 32D (UK 32D, EU 70D). Sister sizes: 30DD and 34C.
 
+### QR Code Generator
+URL: https://numbrik.com/qr-code-generator/
+
+Make a QR code for a website link, Wi-Fi network, email, phone number, text message or contact card in seconds. Choose colours and size, then download it as a PNG for screens or an SVG for print. It's free with no sign-up, nothing you type leaves your browser, and the codes never expire.
+
+Q: How do I make a QR code for free?
+A: Choose what the code should do (link, Wi-Fi, email, phone, SMS or contact), type the details, and download the QR code as PNG or SVG. Static QR codes like these are free, need no sign-up and never expire.
+
+Formula:
+```
+Wi-Fi: WIFI:T:WPA;S:<network>;P:<password>;;
+Email: mailto:<address>?subject=<subject>&body=<message>
+Phone: tel:<number> · SMS: SMSTO:<number>:<message>
+Contact: BEGIN:VCARD … END:VCARD
+```
+
+Example: For a home Wi-Fi network called MyHomeWiFi with WPA2 and the password sunny;day, the code contains WIFI:T:WPA;S:MyHomeWiFi;P:sunny\;day;;. The semicolon in the password is escaped with a backslash so phones read it correctly. Guests scan it with the camera and tap Join, without typing anything.
+
 ### Roman Numeral Converter
 URL: https://numbrik.com/roman-numeral-converter/
 

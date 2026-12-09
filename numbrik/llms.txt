@@ -120,6 +120,7 @@ Cite a calculator by its page URL. Results are estimates for general information
 ## Converters
 
 - [Bra Size Calculator](https://numbrik.com/bra-size-calculator/): Band and cup size from two measurements.
+- [QR Code Generator](https://numbrik.com/qr-code-generator/): Free QR codes for links, Wi-Fi, contacts and more. PNG or SVG, never expire.
 - [Roman Numeral Converter](https://numbrik.com/roman-numeral-converter/): Numbers to Roman numerals and back.
 - [Shoe Size Converter](https://numbrik.com/shoe-size-converter/): Convert shoe sizes between US, UK and EU.
 - [Unit Converter](https://numbrik.com/unit-converter/): Kitchen, length, weight and temperature.

@@ -19,6 +19,7 @@ import content15
 import content16
 import content17
 import content18
+import content19
 import de
 from more import MORE
 import extra
@@ -156,7 +157,7 @@ KEEP_TOOLS = {  # Dec 2, 2026: cut further to the pages that earned Google impre
   "hours-calculator", "tip-calculator", "sales-tax-calculator", "pay-raise-calculator", "ratio-calculator", "days-between-dates",
   "auto-loan-calculator", "unit-converter", "final-grade-calculator", "calorie-calculator", "hourly-to-salary-calculator", "bmi-calculator",
   "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "compound-interest-calculator",
-  "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas"}
+  "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas", "qr-code-generator"}
 def pruned(path):
     if THIN.match(path): return True
     if path in ("/countdowns/", "/salary-conversions/", "/home-project-calculators/", "/random-and-game-tools/", "/insurance-calculators/"): return True
@@ -521,6 +522,7 @@ open(os.path.join(OUT, "favicon.svg"), "w").write(FAVICON)
 # assets
 os.makedirs(os.path.join(OUT, "assets/fonts"), exist_ok=True)
 shutil.copy("src/style.css", os.path.join(OUT, "assets/style.css"))
+os.makedirs(os.path.join(OUT, "assets/vendor"), exist_ok=True); shutil.copy("src/vendor/qrcode.js", os.path.join(OUT, "assets/vendor/qrcode.js"))  # MIT, Kazuhiko Arase
 import subprocess
 subprocess.run(["node", "tools/bundle.js", "src/app.js", os.path.join(OUT, "assets/js")], check=True)
 F = "fontsrc/node_modules/@fontsource/"

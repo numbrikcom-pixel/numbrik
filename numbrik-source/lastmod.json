@@ -1,7 +1,7 @@
 {
 "/": [
-"441b84d05fdda0d04fc89eb811a1da0317358b2f",
-"2026-11-21",
+"7620dd3196658cd5714ceba5de32e19c1ee32278",
+"2026-12-09",
 2
 ],
 "/10-days-from-today/": [
@@ -410,53 +410,53 @@
 2
 ],
 "/de/altersrechner/": [
-"980fa8cec187974379e22fe5d96c18d00d3f3e30",
-"2026-12-03",
+"2f63ae326a0a6099acf28905a3f0eadd23257840",
+"2026-12-09",
 2
 ],
 "/de/bmi-rechner/": [
-"0b191aeaadd43174dc47de084ba4ce39da3ad9e7",
-"2026-12-03",
+"14e825a492c5f4a2b8da8d0ed63286b2f7708c8b",
+"2026-12-09",
 2
 ],
 "/de/dreisatz-rechner/": [
-"dd3f48e5a4851ed6b3d69925b493600f86a8e628",
-"2026-12-03",
+"27c586ae6fc00429181555158bea47fd21fb2735",
+"2026-12-09",
 2
 ],
 "/de/durchschnitt-berechnen/": [
-"317a544202e4e64ee47ca2073f2293e7cb995225",
-"2026-12-03",
+"f9239ce57a6c0cf529be8560beb61576546100e4",
+"2026-12-09",
 2
 ],
 "/de/kalorienrechner/": [
-"c009ab19604192b78cebd95bcca66e218e473470",
-"2026-12-03",
+"381abe0de53131468a48997566e87d78aeb4373d",
+"2026-12-09",
 2
 ],
 "/de/prozentrechner/": [
-"6254b0873548e930e817ad85066aabcdf33f762e",
-"2026-12-03",
+"5926539365cbfb64263a4f43fc56d499af975796",
+"2026-12-09",
 2
 ],
 "/de/rabattrechner/": [
-"84f3a0bbe42473e59fd19c46a61bf636926f3879",
-"2026-12-03",
+"280984d50a7c011229c348e4bd4724ec2b3d4df2",
+"2026-12-09",
 2
 ],
 "/de/tage-zwischen-zwei-daten/": [
-"f9cf9877a4cc600e83c9f243f07ce9f2fd7ce923",
-"2026-12-03",
+"ae35bc9411f26e5e733fd35ac1fb1329344a838c",
+"2026-12-09",
 2
 ],
 "/de/woerter-zaehlen/": [
-"4c0b86ce6203e2fac1934301bdb00d46767127ff",
-"2026-12-03",
+"ce7581d37c62b872633a0763a8ab977566310001",
+"2026-12-09",
 2
 ],
 "/de/zinseszinsrechner/": [
-"d1956de034db9445180cf9d461759c86a6040f01",
-"2026-12-03",
+"e4d6cd6d6e47ba17327d2a2df1c4659525ab1a9f",
+"2026-12-09",
 2
 ],
 "/dice-roller/": [
@@ -689,6 +689,11 @@
 "2026-12-03",
 2
 ],
+"/qr-code-generator/": [
+"5a0c16ab4194a16ed573aae1a0e7e72a967a490f",
+"2026-12-09",
+2
+],
 "/quadratic-formula-calculator/": [
 "3e15198e818cd1f099a5d31f747a684197390ee2",
 "2026-12-03",
@@ -780,8 +785,8 @@
 2
 ],
 "/sitemap/": [
-"3314b7e48c5a763ada2cba67c33af06867661e3c",
-"2026-11-21",
+"e9b0c5351dd4dfc099e95cc6f222cbf715e3f47d",
+"2026-12-09",
 2
 ],
 "/sleep-calculator/": [
