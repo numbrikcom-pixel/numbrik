@@ -122,12 +122,12 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 def footer():
     cols = ""
     for cat in ORDER:
-        items = "".join(f'<li><a href="/{t["slug"]}/">{E(t["name"])}</a></li>' for t in T if t["cat"] == cat)
-        cols += f"<div>{cats.cat_label(cat, 'h4')}<ul>{items}</ul></div>"
+        items = "".join(f'<li><a href="/{t["slug"]}/">{E(t["name"])}</a></li>' for t in T if t["cat"] == cat and t["slug"] in KEEP_TOOLS)
+        if items: cols += f"<div>{cats.cat_label(cat, 'h4')}<ul>{items}</ul></div>"
     return f"""<footer>
   <div class="wrap">
     {cols}
-    <div><h4>Quick answers</h4><ul><li><a href="/salary-conversions/">Hourly wage to salary chart</a></li><li><a href="/25-an-hour-is-how-much-a-year/">$25 an hour per year</a></li><li><a href="/50000-a-year-is-how-much-an-hour/">$50,000 a year per hour</a></li><li><a href="/countdowns/">Holiday countdowns</a></li><li><a href="/days-until-christmas/">Days until Christmas</a></li><li><a href="/days-from-today/">Days from today</a></li></ul></div>
+    <div><h4>Quick answers</h4><ul><li><a href="/days-until-christmas/">Days until Christmas</a></li><li><a href="/days-from-today/">Days from today</a></li></ul></div>
     <div><h4>Numbrik</h4><ul><li><a href="/about/">About</a></li><li><a href="/how-we-calculate/">How we calculate</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li><li><a href="/sitemap/">All pages</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li></ul></div>
     <p class="legal">© 2026 Numbrik. Results are estimates for planning and are not financial, medical or legal advice.</p>
   </div>
@@ -143,9 +143,9 @@ def card(t):
 def rail(cur):
     out = '<aside class="rail" aria-label="All calculators"><p>All calculators</p>'
     for cat in ORDER:
-        items = "".join('<li><a href="/%s/"%s>%s</a></li>' % (t["slug"], ' aria-current="page"' if t["id"] == cur else "", E(t["short"])) for t in T if t["cat"] == cat)
-        out += f'<div class="group">{cats.cat_label(cat, "h3")}<ul>{items}</ul></div>'
-    quick = [("/salary-conversions/", "Wage to salary chart"), ("/days-from-today/", "Days from today"), ("/countdowns/", "Holiday countdowns")]
+        items = "".join('<li><a href="/%s/"%s>%s</a></li>' % (t["slug"], ' aria-current="page"' if t["id"] == cur else "", E(t["short"])) for t in T if t["cat"] == cat and t["slug"] in KEEP_TOOLS)
+        if items: out += f'<div class="group">{cats.cat_label(cat, "h3")}<ul>{items}</ul></div>'
+    quick = [("/days-until-christmas/", "Days until Christmas"), ("/days-from-today/", "Days from today")]
     out += '<div class="group"><h3>Quick answers</h3><ul>' + "".join('<li><a href="%s"%s>%s</a></li>' % (u, ' aria-current="page"' if cur == u else "", n) for u, n in quick) + "</ul></div>"
     return out + "</aside>"
 
@@ -221,7 +221,14 @@ for t in T:
     steps = "".join(f"<li>{E(s)}</li>" for s in t["steps"])
     faqs = "".join(f'<div class="qa"><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in t["faqs"])
     quick = f'<section class="quick-answer" aria-label="Quick answer"><h2>{E(qq)}</h2><p>{E(qa_a)}</p></section>' if qq else ""
-    related = "".join(card(BYID[r]) for r in t["related"])
+    _rel = [BYID[r] for r in t["related"] if r in BYID and BYID[r]["slug"] in KEEP_TOOLS and r != t["id"]]
+    for _x in T:
+        if len(_rel) >= 4: break
+        if _x["slug"] in KEEP_TOOLS and _x["id"] != t["id"] and _x not in _rel and _x["cat"] == t["cat"]: _rel.append(_x)
+    for _x in T:
+        if len(_rel) >= 4: break
+        if _x["slug"] in KEEP_TOOLS and _x["id"] != t["id"] and _x not in _rel: _rel.append(_x)
+    related = "".join(card(x) for x in _rel[:6])
     page = head(t["title"], t["meta"], path, ld) + f"""
 <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{cats.cat_crumb(t["cat"])}<li aria-current="page">{E(t["name"])}</li></ol></nav>
 <div class="wrap main">
