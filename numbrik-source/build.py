@@ -647,3 +647,10 @@ for a, b in _RM.items():
     _new.append(f"{a} {b} 301"); _new.append(f"{a.rstrip('/')} {b} 301")
 open(os.path.join(OUT, "_redirects"), "w").write("\n".join(_new) + "\n")
 print("removed", len(_RM), "pages")
+
+# Keep the XML sitemap to pages we want ranked: legal pages and the HTML sitemap stay live and indexable,
+# but are not submitted (Dec 17, 2026).
+_sm = open(os.path.join(OUT, "sitemap.xml")).read()
+for _u in ("/sitemap/", "/terms/", "/privacy-policy/"):
+    _sm = re.sub(r"<url><loc>" + re.escape(DOMAIN + _u) + r"</loc>.*?</url>\s*", "", _sm, flags=re.S)
+open(os.path.join(OUT, "sitemap.xml"), "w").write(_sm)

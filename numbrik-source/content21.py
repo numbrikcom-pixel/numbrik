@@ -174,3 +174,31 @@ add("bmi", f"""
 <p>BMI is a screening number, not a diagnosis. It does not separate muscle from fat, and it reads differently for children, older adults and some ethnic groups. Talk to a doctor about what a healthy weight is for you.</p>
 <p class="hint">Computed by Numbrik from BMI = 703 × weight (lb) ÷ height (in)², using World Health Organization adult BMI categories.</p>
 """)
+
+# ---------- Titles and snippets (Dec 17, 2026) ----------
+# Search Console (Sep 15 – Dec 14): "tip calculator" had 1,370 impressions at position 4.1 but 2 clicks, and the
+# sales tax page 800 impressions at position 7.8 with none. Snippets now say what the page has that Google's
+# own calculator box does not: the new state tables, 2027 figures and worked charts.
+from content import BYID as _B
+_NEW = {
+ "tip": ("Tip Calculator & Bill Splitter – 15%, 18%, 20% Tips | Numbrik",
+         "Enter the bill, tap 15%, 18%, 20% or 25%, and see the tip, the total and what each person pays. Plus the 10% trick for tipping in your head."),
+ "salestax": ("Sales Tax Calculator + 2026 Sales Tax Rates by State | Numbrik",
+              "Add or remove sales tax in one click, then check every state's 2026 combined rate (Tax Foundation data) and what a $100 purchase costs where you live."),
+ "salary": ("Hourly to Salary Calculator + 2027 Minimum Wages | Numbrik",
+            "Turn an hourly wage into yearly, monthly and weekly pay, or a salary back into hourly. Includes the 16 state minimum wage raises of Jan 1, 2027 as salaries."),
+ "raise": ("Pay Raise Calculator vs the 2027 Average Raise | Numbrik",
+           "See your new salary and paycheck after a raise, or the raise % between two salaries, and compare it with the 3.4–3.5% average raise planned for 2027."),
+ "loan": ("Mortgage Calculator with PMI, Taxes & 2027 Limits | Numbrik",
+          "Monthly mortgage payment with property tax, insurance, PMI and HOA, plus 15- and 30-year payment tables and the 2027 conforming loan limit of $855,400."),
+ "autoloan": ("Car Payment Calculator with Tax, Fees & Table | Numbrik",
+              "Monthly car payment with sales tax, fees, down payment and trade-in, plus a table of payments for $20k–$50k loans at 5–9% APR over 36 to 72 months."),
+ "compound": ("Compound Interest Calculator with Monthly Deposits | Numbrik",
+              "See what monthly saving grows to, with a year-by-year table and a quick chart of $100, $250 and $500 a month at 4%, 6% and 8% over 10, 20 and 30 years."),
+ "workdays": ("How Many Working Days in 2027? 249 Work Days by Month | Numbrik",
+              "2027 has 261 weekdays and 249 work days after 12 observed federal holidays. See work days and hours for every month, or count any year with your PTO."),
+ "bmi": ("BMI Calculator + Healthy Weight Chart by Height | Numbrik",
+         "Calculate your BMI in pounds and inches or kg and cm, then see the healthy weight range for every height from 4′10″ to 6′4″ on a WHO-based chart."),
+}
+for _k, (_t, _m) in _NEW.items():
+    _B[_k]["title"] = _t; _B[_k]["meta"] = _m
