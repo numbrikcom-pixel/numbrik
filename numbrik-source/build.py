@@ -21,6 +21,7 @@ import content17
 import content18
 import content19
 import content20
+import content21
 import de
 from more import MORE
 import extra
@@ -569,3 +570,80 @@ for u in urls:
     h2 = re.sub(r"Last reviewed [A-Z][a-z]+ \d+, \d{4}\.", f"Last reviewed {txt}.", h2)
     h2 = re.sub(r"Zuletzt geprüft am \d+\. [A-Za-zä]+ \d{4}\.", f"Zuletzt geprüft am {txt}.", h2)
     if h2 != h: open(f, "w").write(h2)
+
+
+# ---------------- Dec 16, 2026: remove doorway-style template pages and off-topic tools ----------------
+# They were already noindexed; now they are deleted and 301-redirected to the closest useful page, and every
+# internal link to them is removed or pointed at that page, so nothing on the site looks like scaled or doorway content.
+import content21 as _c21
+_RM = {}
+for _d in os.listdir(OUT):
+    if re.match(r"^\d+-(days|weeks)-from-today$", _d): _RM[f"/{_d}/"] = "/days-from-today/"
+    elif re.match(r"^\d+-an-hour-is-how-much-a-year$|^\d+-a-year-is-how-much-an-hour$", _d): _RM[f"/{_d}/"] = "/hourly-to-salary-calculator/"
+    elif _d.startswith("days-until-") and _d != "days-until-christmas": _RM[f"/{_d}/"] = "/days-between-dates/"
+_RM["/countdowns/"] = "/days-between-dates/"
+_RM["/salary-conversions/"] = "/hourly-to-salary-calculator/"
+_RM["/random-and-game-tools/"] = "/"
+for t in T:
+    if t["cat"] == "Fun":
+        _RM[f'/{t["slug"]}/'] = "/"
+        _RM[f'/embed/{t["slug"]}/'] = "/"
+
+# extra content for the two thin date pages
+_hol = "".join(f"<tr><td>{n}</td><td>{o:%a}, {o:%b} {o.day}, {o.year}</td></tr>" for n, d, o in _c21.H27)
+_DFT = f"""<h2>How to count days from today</h2>
+<p>Count today as day 0, so 1 day from today is tomorrow. Calendar days include weekends and holidays; business days skip Saturdays and Sundays, and many offices also skip public holidays. That is why "10 business days" usually lands two full weeks later, not 10 days later.</p>
+<h2>Common day-count deadlines</h2>
+<div class="tbl"><table><thead><tr><th>Period</th><th>Where it often comes up</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>14 days</td><td>Two-week notice, many online return windows</td><td>Check whether the seller counts from purchase or delivery</td></tr>
+<tr><td>30 days</td><td>Return policies, free trials, monthly billing, many notice periods</td><td>"30 days" and "1 month" are not the same: February has 28 or 29 days</td></tr>
+<tr><td>60 days</td><td>Credit card billing disputes (from the statement date), some lease notices</td><td>Disputes usually need to be in writing</td></tr>
+<tr><td>90 days</td><td>Probation periods, warranty windows, quarterly deadlines</td><td>Three months can be 89 to 92 days</td></tr>
+<tr><td>180 days</td><td>Half-year deadlines, some travel and visa rules</td><td>Travel rules often count any part of a day as a full day</td></tr>
+</tbody></table></div>
+<p>Rules differ by contract, state and country, so always check the exact wording of your agreement.</p>
+<h2>Federal holidays that affect business-day counts (2027)</h2>
+<p>Banks and federal offices close on these days, so a business-day deadline that crosses one moves a day later.</p>
+<div class="tbl"><table><thead><tr><th>Holiday</th><th>Day off (observed)</th></tr></thead><tbody>{_hol}</tbody></table></div>
+<p>For a full year view, see the <a href="/working-days-calculator/">working days calculator</a>; to count between two dates, use <a href="/days-between-dates/">days between dates</a>.</p>"""
+def _xmas_rows():
+    out = ""
+    for y in range(2026, 2036):
+        d = datetime.date(y, 12, 25); o = d - datetime.timedelta(1) if d.weekday() == 5 else (d + datetime.timedelta(1) if d.weekday() == 6 else d)
+        out += f"<tr><td>{y}</td><td>{d:%A}</td><td>{o:%A, %B} {o.day}</td></tr>"
+    return out
+_XM = f"""<h2>Christmas day of the week and the federal day off</h2>
+<p>Christmas Day is a US federal holiday. When December 25 falls on a Saturday, federal workers get Friday, December 24 off; when it falls on a Sunday, they get Monday, December 26. Private employers set their own schedules.</p>
+<div class="tbl"><table><thead><tr><th>Year</th><th>December 25 falls on</th><th>Federal day off</th></tr></thead><tbody>{_xmas_rows()}</tbody></table></div>
+<h2>Key dates in the run-up to Christmas</h2>
+<p>Thanksgiving falls on the fourth Thursday of November, so the gap to Christmas changes each year: 28 days in 2026 (Thanksgiving on November 26) and 30 days in 2027 (November 25). December 1 is always 24 days before Christmas, which is why advent calendars have 24 doors. Christmas Eve is December 24 and New Year's Day is 7 days after Christmas.</p>"""
+_f = os.path.join(OUT, "days-until-christmas", "index.html"); _h = open(_f).read()
+_h = re.sub(r"<h2>Other countdowns</h2><div class=\"cards\">.*?</div>", _XM, _h, count=1, flags=re.S)
+open(_f, "w").write(_h)
+_f = os.path.join(OUT, "days-from-today", "index.html"); _h = open(_f).read()
+_h = _h.replace("</main>", _DFT + "</main>", 1)
+open(_f, "w").write(_h)
+
+for _u in _RM:
+    _p = os.path.join(OUT, _u.strip("/"))
+    if os.path.isdir(_p): shutil.rmtree(_p)
+_ks = sorted(_RM, key=len, reverse=True)
+_alt = "|".join(re.escape(k) for k in _ks)
+for _f in _gl.glob(os.path.join(OUT, "**/*.html"), recursive=True):
+    _h = open(_f).read(); _o = _h
+    _h = re.sub(r'<li><a href="(' + _alt + r')"[^>]*>.*?</a></li>', "", _h)
+    _h = re.sub(r'<a class="card" href="(' + _alt + r')">(.*?)</a>', r'<div class="card">\2</div>', _h, flags=re.S)
+    _h = re.sub(r'href="(' + _alt + r')"', lambda m: f'href="{_RM[m.group(1)]}"', _h)
+    _h = re.sub(r'"item": "' + re.escape(DOMAIN) + r'(' + _alt + r')"', lambda m: f'"item": "{DOMAIN}{_RM[m.group(1)]}"', _h)
+    _h = re.sub(r"<h2>[^<]*</h2><ul[^>]*></ul>", "", _h)
+    if _h != _o: open(_f, "w").write(_h)
+# chain older redirects whose target is now removed, then add the new ones
+_old = open(os.path.join(OUT, "_redirects")).read().splitlines()
+_new = []
+for _l in _old:
+    a, b, c = _l.split()
+    _new.append(f"{a} {_RM.get(b, b)} {c}")
+for a, b in _RM.items():
+    _new.append(f"{a} {b} 301"); _new.append(f"{a.rstrip('/')} {b} 301")
+open(os.path.join(OUT, "_redirects"), "w").write("\n".join(_new) + "\n")
+print("removed", len(_RM), "pages")

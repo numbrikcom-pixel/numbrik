@@ -250,8 +250,8 @@
 2
 ],
 "/auto-loan-calculator/": [
-"506adf2b568afefce39367bb039f174962ed7e09",
-"2026-12-03",
+"a37d0a649cfff127979ef6a7e6cfb0944fedea9e",
+"2026-12-16",
 2
 ],
 "/average-calculator/": [
@@ -265,8 +265,8 @@
 2
 ],
 "/bmi-calculator/": [
-"5d76195fc334d1759c9904c25119966cc0c6f8fb",
-"2026-12-03",
+"5ef715312995f5cba7ce77fccadaa4af6f1e85ee",
+"2026-12-16",
 2
 ],
 "/bmr-calculator/": [
@@ -320,8 +320,8 @@
 2
 ],
 "/compound-interest-calculator/": [
-"ffe7695653e2216aaf08c31e47072ba8ec95e836",
-"2026-12-03",
+"fbd576b7c65d0a6008199fcd291a38d3447921fb",
+"2026-12-16",
 2
 ],
 "/concrete-calculator/": [
@@ -410,53 +410,53 @@
 2
 ],
 "/de/altersrechner/": [
-"2fd25b4bb2208fd26516972914df6ee40e2b999c",
-"2026-12-10",
+"0e3462d94573098f9ad7294c8b4d7b8049ec2193",
+"2026-12-16",
 2
 ],
 "/de/bmi-rechner/": [
-"d87ea10d7e81ad51a6fd17e86d871381b30b5ac0",
-"2026-12-10",
+"f9ee03287cb68f8fc0fc660bf05a2e735e6accdb",
+"2026-12-16",
 2
 ],
 "/de/dreisatz-rechner/": [
-"67c65c0a3fd9d316eae1418a6188ef375a92974e",
-"2026-12-10",
+"ad90a442a7c9fc9c6625543121dcf44a6d3a6760",
+"2026-12-16",
 2
 ],
 "/de/durchschnitt-berechnen/": [
-"23400f8d561ead11ff0f240b71ccc45263db470f",
-"2026-12-10",
+"1903912f47f0ff831f568fbf61440961901f5f5b",
+"2026-12-16",
 2
 ],
 "/de/kalorienrechner/": [
-"7c4c8e21502b05c663fb71f0792d0b634eb64346",
-"2026-12-10",
+"5a37b01ef1e97cb1986c899ea5a48302a34563a3",
+"2026-12-16",
 2
 ],
 "/de/prozentrechner/": [
-"1533fe3b23a8aa17d0ed6974c526ff137691f98a",
-"2026-12-10",
+"fe153b98ccf0826d8696a42006111d8e9fc4bd43",
+"2026-12-16",
 2
 ],
 "/de/rabattrechner/": [
-"3bb73c12ab4bf3ebbf7c367a563a87f64482f66d",
-"2026-12-10",
+"48394faaf991e9984c0632826e49f587eaf84c35",
+"2026-12-16",
 2
 ],
 "/de/tage-zwischen-zwei-daten/": [
-"7e9fe2449e7988042115bd8337754bef741d8e2f",
-"2026-12-10",
+"e667e78d1f0ba4f8f5670a1285da521bdfee3322",
+"2026-12-16",
 2
 ],
 "/de/woerter-zaehlen/": [
-"dc73ee9b47f2f6c1c92ea7d7cd0f79821efe2a29",
-"2026-12-10",
+"512bb9f8aec115fc080071f61a49a24847dc3786",
+"2026-12-16",
 2
 ],
 "/de/zinseszinsrechner/": [
-"b57092d84ed8213210e1ca558693c6bef57f1422",
-"2026-12-10",
+"9c8518b17d6fa9ecc83dbee5887366d8bbca8ac4",
+"2026-12-16",
 2
 ],
 "/dice-roller/": [
@@ -540,8 +540,8 @@
 2
 ],
 "/hourly-to-salary-calculator/": [
-"a7b4e0c8861d48816db8b8288f1929b517d6df48",
-"2026-12-03",
+"db03228055b8d3cfdeaa16038eef07a7f991104a",
+"2026-12-16",
 2
 ],
 "/hours-calculator/": [
@@ -630,8 +630,8 @@
 2
 ],
 "/mortgage-calculator/": [
-"23397e3cbd8fb80d5bd2f927b10a437f0ec92f55",
-"2026-12-03",
+"adecdf543231e44dfa68e0ec0b7c7e404f548b0b",
+"2026-12-16",
 2
 ],
 "/mulch-calculator/": [
@@ -660,8 +660,8 @@
 2
 ],
 "/pay-raise-calculator/": [
-"581949166114662386314d96d92e0a808d28c05e",
-"2026-12-10",
+"da4dd5b8e25d8c1c7ea6382ff7847b73d4abaff8",
+"2026-12-16",
 2
 ],
 "/percent-change-calculator/": [
@@ -750,8 +750,8 @@
 2
 ],
 "/sales-tax-calculator/": [
-"90776a020203067bb2da1693c9e5584a4872993b",
-"2026-12-03",
+"2c09f7b1715472810a30534c6230af8cd17a078b",
+"2026-12-16",
 2
 ],
 "/save-our-homes-calculator/": [
@@ -900,8 +900,8 @@
 2
 ],
 "/working-days-calculator/": [
-"cb4e855892585bcd3a09d4384650138bd759591f",
-"2026-12-03",
+"2fff8577539530378e34de6eb662372857ad3daa",
+"2026-12-16",
 2
 ],
 "/z-score-calculator/": [
