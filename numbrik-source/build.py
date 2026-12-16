@@ -644,6 +644,7 @@ for _l in _old:
     a, b, c = _l.split()
     _new.append(f"{a} {_RM.get(b, b)} {c}")
 for a, b in _RM.items():
+    if b == "/": continue  # no close match (removed Fun tools): let these return 404 instead of a soft-404 redirect to the homepage
     _new.append(f"{a} {b} 301"); _new.append(f"{a.rstrip('/')} {b} 301")
 open(os.path.join(OUT, "_redirects"), "w").write("\n".join(_new) + "\n")
 print("removed", len(_RM), "pages")
@@ -654,3 +655,19 @@ _sm = open(os.path.join(OUT, "sitemap.xml")).read()
 for _u in ("/sitemap/", "/terms/", "/privacy-policy/"):
     _sm = re.sub(r"<url><loc>" + re.escape(DOMAIN + _u) + r"</loc>.*?</url>\s*", "", _sm, flags=re.S)
 open(os.path.join(OUT, "sitemap.xml"), "w").write(_sm)
+
+
+# Jump links under the intro so the data promised in the title is one tap away (Dec 17, 2026)
+_JUMP = {"sales-tax-calculator": ("rates-by-state", "2026 sales tax rates for every state"),
+         "hourly-to-salary-calculator": ("minimum-wage-2027", "2027 minimum wage by state as a yearly salary"),
+         "pay-raise-calculator": ("average-raise-2027", "average raise in 2027 (3.4–3.5%)"),
+         "mortgage-calculator": ("payment-table", "payment tables and 2027 loan limits"),
+         "auto-loan-calculator": ("car-payment-table", "car payment table by loan, APR and term"),
+         "compound-interest-calculator": ("monthly-savings-table", "how much $100–$500 a month grows"),
+         "working-days-calculator": ("work-days-by-month-2027", "2027 work days by month and federal holidays"),
+         "bmi-calculator": ("bmi-chart", "healthy weight chart by height")}
+for _s, (_id, _txt) in _JUMP.items():
+    _f = os.path.join(OUT, _s, "index.html"); _h = open(_f).read()
+    assert f'id="{_id}"' in _h, _s
+    _h = re.sub(r'(<p class="lede">.*?</p>)', lambda m: m.group(1) + f'<p class="jump">Jump to: <a href="#{_id}">{_txt} &darr;</a></p>', _h, count=1, flags=re.S)
+    open(_f, "w").write(_h)
