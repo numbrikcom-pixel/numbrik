@@ -697,3 +697,12 @@ for _f in _gl.glob(os.path.join(OUT, "**/index.html"), recursive=True):
     _add.append(f"{_p} {_p}/ 301")
 open(_rd, "a").write("\n".join(sorted(_add)) + "\n")
 print("trailing-slash 301 rules", len(_add), "total redirect rules", len(_have) + len(_add))
+# 4) HTML sitemap: after the template pages were removed, "Holiday countdowns" and "Days from today" each held
+#    one link. Fold both into the Dates & time section.
+_f = os.path.join(OUT, "sitemap", "index.html"); _h = open(_f).read()
+_x = ""
+for _t in ("Holiday countdowns", "Days from today"):
+    _m = re.search(r'<h2>' + _t + r'</h2><ul class="linklist">(.*?)</ul>', _h, re.S)
+    if _m: _x += _m.group(1); _h = _h.replace(_m.group(0), "")
+_h = re.sub(r'(<h2>Dates &amp; time</h2><ul class="linklist">.*?)(</ul>)', lambda m: m.group(1) + _x + m.group(2), _h, count=1, flags=re.S)
+open(_f, "w").write(_h)
