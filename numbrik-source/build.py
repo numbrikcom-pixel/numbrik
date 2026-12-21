@@ -169,7 +169,7 @@ def pruned(path):
 TOOL_SLUGS = {t["slug"] for t in T}
 def write(path, s):
     if pruned(path):
-        s = re.sub(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex, follow">', s, count=1)
+        s = re.sub(r'(<link rel="canonical" href="[^"]*">)', r'<meta name="robots" content="noindex, follow">\1', s, count=1)
     full = os.path.join(OUT, path.strip("/"), "index.html") if not path.endswith((".xml", ".txt", ".html")) else os.path.join(OUT, path.strip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     # Give every content page the same layout as calculator pages: content plus the side menu.
@@ -237,7 +237,7 @@ for t in T:
     <h1>{E(t.get("h1", t["name"]))}</h1>
     <p class="byline">By the <a href="/about/">Numbrik team</a> · <a href="/how-we-calculate/">Tested against worked examples</a> · Updated <time datetime="{TODAY}">{TODAY_TXT}</time></p>
     <p class="lede">{E(t["lede"])}</p>
-    <div class="panel"><div class="panel-body" id="toolBody" data-tool="{t["id"]}"><p class="loading">Loading calculator…</p><noscript><p class="loading">Turn on JavaScript to use this calculator.</p></noscript></div></div>
+    <div class="panel"><div class="panel-body" id="toolBody" data-tool="{t["id"]}"><p class="loading">Loading calculator…</p><noscript><p class="loading">This shows an example with default values. Turn on JavaScript to enter your own numbers.</p></noscript></div></div>
     {quick}
     <!-- Ad slot: below calculator -->
     <article class="prose">
@@ -297,7 +297,7 @@ home = head("Free Online Calculator & Everyday Calculators | Numbrik",
     <h1>Free calculators that answer as you type</h1>
     <p class="lede">Hours and pay, loans, grades, health and everyday conversions. Results update live, units and currency follow your region, and nothing you enter leaves your browser.</p>
     <div class="pop"><span>Popular:</span>{pop}</div>
-    <div class="panel"><div class="panel-body" id="toolBody" data-tool="scientific"><p class="loading">Loading calculator…</p><noscript><p class="loading">Turn on JavaScript to use the calculator.</p></noscript></div></div>
+    <div class="panel"><div class="panel-body" id="toolBody" data-tool="scientific"><p class="loading">Loading calculator…</p><noscript><p class="loading">Turn on JavaScript to enter your own numbers.</p></noscript></div></div>
     <p class="hint">Need more? Open the full <a href="/scientific-calculator/">scientific calculator</a> page or pick a calculator below.</p>
   </section>
   <div class="wrap home-cats">{cat_html}</div>
@@ -671,3 +671,29 @@ for _s, (_id, _txt) in _JUMP.items():
     assert f'id="{_id}"' in _h, _s
     _h = re.sub(r'(<p class="lede">.*?</p>)', lambda m: m.group(1) + f'<p class="jump">Jump to: <a href="#{_id}">{_txt} &darr;</a></p>', _h, count=1, flags=re.S)
     open(_f, "w").write(_h)
+
+
+# ---------------- Dec 21, 2026: technical SEO pass ----------------
+# 1) Card anchors: the category label, name and description were adjacent with no whitespace, so the extracted
+#    anchor text read "MoneyTip Calculator...". Cards are flex columns, so the added spaces do not change layout.
+def _card_space(m):
+    a = m.group(0)
+    return a.replace("</small><b>", "</small> <b>").replace("</b><span>", "</b> <span>")
+for _f in _gl.glob(os.path.join(OUT, "**/*.html"), recursive=True):
+    _h = open(_f).read()
+    _n = re.sub(r'<a class="card"[^>]*>.*?</a>', _card_space, _h, flags=re.S)
+    if _n != _h: open(_f, "w").write(_n)
+# 2) Pre-render every calculator into the static HTML (see prerender.js).
+import subprocess as _sp
+_r = _sp.run(["node", "prerender.js", OUT, "8799"], capture_output=True, text=True)
+print(_r.stdout.strip()); print(_r.stderr.strip()[-2000:]) if _r.returncode else None
+if _r.returncode: raise SystemExit("prerender failed")
+# 3) Trailing slash: Cloudflare's automatic /page -> /page/ redirect is a 307. Give every page an explicit 301.
+_rd = os.path.join(OUT, "_redirects"); _have = {l.split()[0] for l in open(_rd).read().splitlines() if l.strip()}
+_add = []
+for _f in _gl.glob(os.path.join(OUT, "**/index.html"), recursive=True):
+    _p = "/" + os.path.relpath(os.path.dirname(_f), OUT).replace(os.sep, "/")
+    if _p in ("/.", "/") or _p in _have: continue
+    _add.append(f"{_p} {_p}/ 301")
+open(_rd, "a").write("\n".join(sorted(_add)) + "\n")
+print("trailing-slash 301 rules", len(_add), "total redirect rules", len(_have) + len(_add))

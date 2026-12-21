@@ -217,7 +217,7 @@ def footer_de():
     return f"""<footer>
   <div class="wrap">
     <div><h4>Rechner auf Deutsch</h4><ul>{items}</ul></div>
-    <div><h4>Numbrik</h4><ul><li><a href="{HUB}">Alle deutschen Rechner</a></li><li><a href="/" hreflang="en" lang="en">English version</a></li><li><a href="/about/" lang="en">Über uns (Englisch)</a></li><li><a href="/contact/" lang="en">Kontakt (Englisch)</a></li><li><a href="/privacy-policy/" lang="en">Datenschutz (Englisch)</a></li></ul></div>
+    <div><h4>Numbrik</h4><ul><li><a href="{HUB}">Alle deutschen Rechner</a></li><li><a href="/" hreflang="en" lang="en">English version</a></li><li><a href="/how-we-calculate/" lang="en">So rechnen wir (Englisch)</a></li><li><a href="/about/" lang="en">Über uns (Englisch)</a></li><li><a href="/contact/" lang="en">Kontakt (Englisch)</a></li><li><a href="/privacy-policy/" lang="en">Datenschutz (Englisch)</a></li></ul></div>
     <p class="legal">© 2026 Numbrik. Alle Ergebnisse sind Schätzungen zur Orientierung und keine Finanz-, Medizin- oder Rechtsberatung.</p>
   </div>
 </footer>
@@ -259,7 +259,7 @@ def build(g):
     <h1>{E(p["name"])}</h1>
     <p class="byline">Vom <a href="/about/" lang="en">Numbrik-Team</a> · Mit Rechenbeispielen geprüft · Aktualisiert am <time datetime="{TODAY}">{today_de}</time> · <a href="{en}" hreflang="en" lang="en">English</a></p>
     <p class="lede">{E(p["lede"])}</p>
-    <div class="panel"><div class="panel-body" id="toolBody" data-tool="{i}"><p class="loading">Rechner wird geladen …</p><noscript><p class="loading">Bitte aktivieren Sie JavaScript, um den Rechner zu nutzen.</p></noscript></div></div>
+    <div class="panel"><div class="panel-body" id="toolBody" data-tool="{i}"><p class="loading">Rechner wird geladen …</p><noscript><p class="loading">Oben sehen Sie ein Beispiel mit Standardwerten. Aktivieren Sie JavaScript, um eigene Zahlen einzugeben.</p></noscript></div></div>
     <section class="quick-answer" aria-label="Kurze Antwort"><h2>{E(q)}</h2><p>{E(a)}</p></section>
     <article class="prose">
       <h2>So funktioniert's</h2>
