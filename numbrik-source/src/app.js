@@ -116,11 +116,16 @@ const TOOLS=[
  state:{mode:'hourly'},
  render(){const st=this.state;return `<div class="inputs">${seg('smode',[['hourly','I know my hourly rate'],['annual','I know my salary']],st.mode)}
   <div class="row">${field('samt',st.mode==='hourly'?'Hourly rate':'Annual salary',st.mode==='hourly'?25:52000,{unit:R().cur})}${field('shw','Hours per week',region==='AU'?38:40,{unit:'hrs'})}${field('swy','Paid weeks per year',52,{unit:'wks'})}</div>
-  <p class="hint">Gross pay before tax and deductions.</p></div><div class="result" id="out"></div>`},
+  <div class="actions" aria-label="Common full-time hours">${[35,37.5,38,40].map(h=>`<button class="btn" type="button" data-hw="${h}">${h} hrs</button>`).join('')}</div>
+  <p class="hint">Gross pay before tax and deductions. Currency follows the region picker at the top of the page (${R().cur}).</p></div><div class="result" id="out"></div>`},
  calc(){const a=v('samt'),hw=v('shw'),wy=v('swy');const yr=this.state.mode==='hourly'?a*hw*wy:a;const hr=yr/(hw*wy);
+  const hm=this.state.mode==='hourly',steps=hm?[-4,-2,0,2,4]:[-10000,-5000,0,5000,10000];
+  const near=steps.map(d=>{const y2=hm?(a+d)*hw*wy:a+d;if(y2<=0)return '';const h2=y2/(hw*wy);const cur=d===0?' class="hi"':'';
+   return `<tr${cur}><td>${hm?money(a+d)+'/hr':money(y2,0)}</td><td>${hm?money(y2,0):money(h2)}</td><td>${money(y2/12)}</td></tr>`}).join('');
+  const nearT=`<h3 class="near-h">${hm?'Nearby hourly rates':'Nearby salaries'} (${hw} hrs × ${wy} wks)</h3><div class="tbl"><table><thead><tr><th>${hm?'Hourly':'Salary'}</th><th>${hm?'Yearly':'Hourly'}</th><th>Monthly</th></tr></thead><tbody>${near}</tbody></table></div>`;
   $('#out').innerHTML=`<span class="label">${this.state.mode==='hourly'?'Per year':'Per hour'}</span><div class="big"><em>${this.state.mode==='hourly'?money(yr,0):money(hr)}</em></div>
-  ${kv([['Hourly',money(hr)],['Daily (5-day week)',money(yr/wy/5)],['Weekly',money(yr/wy)],['Every 2 weeks',money(yr/wy*2)],['Monthly',money(yr/12)],['Yearly',money(yr,0)]])}${copyBtn}`;return `${money(hr)}/hr = ${money(yr,0)}/yr`},
- after(){bindSeg('smode',m=>{this.state.mode=m;open('salary')})}},
+  ${kv([['Hourly',money(hr)],['Daily (5-day week)',money(yr/wy/5)],['Weekly',money(yr/wy)],['Every 2 weeks',money(yr/wy*2)],['Monthly',money(yr/12)],['Yearly',money(yr,0)]])}${nearT}${copyBtn}`;return `${money(hr)}/hr = ${money(yr,0)}/yr`},
+ after(){bindSeg('smode',m=>{this.state.mode=m;open('salary')});document.querySelectorAll('[data-hw]').forEach(x=>x.onclick=()=>{$('#shw').value=x.dataset.hw;update()})}},
 
 {id:'tip',cat:'Money',name:'Tip & split',kw:'tip gratuity restaurant bill split people',desc:'Tip amount and each person’s share.',
  render(){return `<div class="inputs"><div class="row">${field('tb','Bill total',86.4,{unit:R().cur})}${field('tp','Tip',region==='US'||region==='CA'?18:10,{unit:'%'})}${field('tn','People',3)}</div>
@@ -1613,7 +1618,19 @@ document.querySelectorAll('.afd').forEach(el=>{const n=+el.dataset.add,q=s=>el.q
 document.querySelectorAll('.afd-hols').forEach(ul=>{const lim=plusDays(+ul.dataset.add);let any=0;const lis=[...ul.querySelectorAll('li')].map(li=>{const x=nextHol(li.dataset.hk);const ok=x.d&&x.d>x.t&&x.d<=lim;li.hidden=!ok;if(ok){any++;li.querySelector('.afd-hd').textContent=x.d.toLocaleDateString(R().loc,{month:'short',day:'numeric'})}return[x.d,li]});lis.sort((p,q)=>p[0]-q[0]).forEach(([,li])=>ul.appendChild(li));const none=ul.nextElementSibling;if(none)none.hidden=!!any});
 document.querySelectorAll('.afd-ago-x').forEach(e=>{e.textContent=longD(plusDays(-e.dataset.add))});
 document.querySelectorAll('.afd-mini').forEach(el=>{el.textContent=longD(plusDays(+el.dataset.add))});
-const afdN=$('#afdN');if(afdN){const run=()=>{const n=Math.round((parseFloat(afdN.value)||0)*(+$('#afdU').value));if(Math.abs(n)>100000)return;$('#afdOut').textContent=longD(plusDays(n));$('#afdBiz').textContent=longD(plusBiz(n));$('#afdAgo').textContent=longD(plusDays(-n))};afdN.addEventListener('input',run);$('#afdU').addEventListener('input',run);run()}
+const fedHol=y=>{const nth=(m,wd,k)=>{const d=new Date(y,m,1);d.setDate(1+((wd-d.getDay()+7)%7)+7*(k-1));return d},last=(m,wd)=>{const d=new Date(y,m+1,0);d.setDate(d.getDate()-((d.getDay()-wd+7)%7));return d};
+ const obs=d=>{const g=d.getDay();return g===6?new Date(y,d.getMonth(),d.getDate()-1):g===0?new Date(y,d.getMonth(),d.getDate()+1):d};
+ return [["New Year's Day",new Date(y,0,1)],["Martin Luther King Jr. Day",nth(0,1,3)],["Presidents' Day",nth(1,1,3)],["Memorial Day",last(4,1)],["Juneteenth",new Date(y,5,19)],["Independence Day",new Date(y,6,4)],["Labor Day",nth(8,1,1)],["Columbus Day",nth(9,1,2)],["Veterans Day",new Date(y,10,11)],["Thanksgiving",nth(10,4,4)],["Christmas Day",new Date(y,11,25)]].map(([n,d])=>[n,obs(d)])};
+const afdSpan=n=>{const a=plusDays(Math.min(0,n)),b=plusDays(Math.max(0,n));let wk=0,we=0,hs=[];const hol=[];for(let y=a.getFullYear();y<=b.getFullYear()+1;y++)hol.push(...fedHol(y));
+ const d=new Date(a);d.setDate(d.getDate()+1);while(d<=b){const g=d.getDay();if(g&&g<6)wk++;else we++;d.setDate(d.getDate()+1)}
+ hol.forEach(([nm,h])=>{if(h>a&&h<=b){const g=h.getDay();if(g&&g<6)hs.push([nm,h])}});hs.sort((x,y)=>x[1]-y[1]);return {wk,we,hs}};
+const afdN=$('#afdN');if(afdN){const run=()=>{const n=Math.round((parseFloat(afdN.value)||0)*(+$('#afdU').value));if(Math.abs(n)>100000)return;$('#afdOut').textContent=longD(plusDays(n));$('#afdBiz').textContent=longD(plusBiz(n));$('#afdAgo').textContent=longD(plusDays(-n));
+ const x=$('#afdX');if(x&&Math.abs(n)<=3660){const s=afdSpan(n),t=plusDays(n),y0=new Date(t.getFullYear(),0,1),y1=new Date(t.getFullYear()+1,0,1),pct=Math.round((t-y0)/(y1-y0)*1000)/10,fmtS=d=>d.toLocaleDateString(R().loc,{month:'short',day:'numeric',year:'numeric'});
+  x.querySelector('[data-k=wk]').textContent=s.wk.toLocaleString();x.querySelector('[data-k=we]').textContent=s.we.toLocaleString();x.querySelector('[data-k=wd]').textContent=(s.wk-s.hs.length).toLocaleString();
+  x.querySelector('[data-k=q]').textContent=`Q${Math.floor(t.getMonth()/3)+1} ${t.getFullYear()} · ${pct}% through the year`;
+  x.querySelector('[data-k=hn]').textContent=s.hs.length?s.hs.length+(s.hs.length===1?' holiday':' holidays'):'None';
+  x.querySelector('.afd-hl').innerHTML=s.hs.slice(0,12).map(([nm,h])=>`<li>${nm} <span class="afd-hd">${fmtS(h)}</span></li>`).join('')+(s.hs.length>12?`<li>…and ${s.hs.length-12} more</li>`:'')}};afdN.addEventListener('input',run);$('#afdU').addEventListener('input',run);run();
+ document.querySelectorAll('.cards .card .afd-mini').forEach(m=>{const c=m.closest('.card');c.style.cursor='pointer';c.setAttribute('role','button');c.tabIndex=0;const go=()=>{afdN.value=m.dataset.add;$('#afdU').value='1';run();$('#afdTool').scrollIntoView({behavior:'smooth',block:'start'})};c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
 if(document.querySelector('[data-countdown]')){tickCountdowns();if(document.querySelector('.cd'))setInterval(tickCountdowns,1000)}
 
 })();

@@ -43,6 +43,35 @@ def hol_list(today, target, days):
     items.sort()
     return f'<h2>Holidays in the next {days} days</h2><ul class="afd-hols" data-add="{days}">' + "".join(x for _, x in items) + '</ul><p class="hint afd-none" hidden>No major holidays fall in this period.</p>'
 
+
+def _fed(y):
+    import datetime as _dt
+    def nth(m, wd, k):
+        x = _dt.date(y, m, 1); x += _dt.timedelta((wd - x.weekday()) % 7); return x + _dt.timedelta(7 * (k - 1))
+    def last(m, wd):
+        x = (_dt.date(y, m + 1, 1) - _dt.timedelta(1)); return x - _dt.timedelta((x.weekday() - wd) % 7)
+    def obs(x): return x - _dt.timedelta(1) if x.weekday() == 5 else (x + _dt.timedelta(1) if x.weekday() == 6 else x)
+    return [(n, obs(x)) for n, x in [("New Year's Day", _dt.date(y, 1, 1)), ("Martin Luther King Jr. Day", nth(1, 0, 3)), ("Presidents' Day", nth(2, 0, 3)), ("Memorial Day", last(5, 0)),
+            ("Juneteenth", _dt.date(y, 6, 19)), ("Independence Day", _dt.date(y, 7, 4)), ("Labor Day", nth(9, 0, 1)), ("Columbus Day", nth(10, 0, 2)), ("Veterans Day", _dt.date(y, 11, 11)),
+            ("Thanksgiving", nth(11, 3, 4)), ("Christmas Day", _dt.date(y, 12, 25))]]
+def _span(today, n):
+    wk = we = 0
+    for i in range(1, n + 1):
+        if (today + timedelta(i)).weekday() < 5: wk += 1
+        else: we += 1
+    return wk, we
+def _hols(today, n):
+    end = today + timedelta(n); out = []
+    for y in range(today.year, end.year + 2):
+        out += [(nm, o) for nm, o in _fed(y) if today < o <= end and o.weekday() < 5]
+    return sorted(out, key=lambda x: x[1])
+def _hn(today, n):
+    k = len(_hols(today, n)); return "None" if not k else f"{k} holiday" + ("" if k == 1 else "s")
+def _q(t):
+    import datetime as _dt
+    y0 = _dt.date(t.year, 1, 1); y1 = _dt.date(t.year + 1, 1, 1)
+    return f"Q{(t.month - 1) // 3 + 1} {t.year} · {round((t - y0).days / (y1 - y0).days * 100, 1)}% through the year"
+
 def build_days(g):
     head, footer, write, DOMAIN, TODAY_TXT = g["head"], g["footer"], g["write"], g["DOMAIN"], g["TODAY_TXT"]
     today = date.fromisoformat(g["TODAY"]); urls = []
@@ -93,7 +122,7 @@ def build_days(g):
           '<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Days from today</li></ol></nav>' +
           f"""<main id="content" class="wrap page wide"><h1>Days from today calculator</h1><p class="lede">Type a number of days to see the date that many days from today, the business-day date and the date that many days ago.</p>
 <div class="answer" id="afdTool"><div class="row"><div class="field"><label for="afdN">Number of days</label><input id="afdN" type="number" value="30" step="1" inputmode="numeric"></div><div class="field"><label for="afdU">Unit</label><select id="afdU"><option value="1">Days</option><option value="7">Weeks</option></select></div></div>
-<span class="label">Date</span><div class="big"><em id="afdOut">{fmt(today + timedelta(30))}</em></div><dl class="kv"><div><dt>Business days from today</dt><dd id="afdBiz">{fmt(add_biz(today, 30))}</dd></div><div><dt>Days ago</dt><dd id="afdAgo">{fmt(today - timedelta(30))}</dd></div></dl></div>
+<span class="label">Date</span><div class="big"><em id="afdOut">{fmt(today + timedelta(30))}</em></div><dl class="kv"><div><dt>Business days from today</dt><dd id="afdBiz">{fmt(add_biz(today, 30))}</dd></div><div><dt>Days ago</dt><dd id="afdAgo">{fmt(today - timedelta(30))}</dd></div></dl><div id="afdX"><h3>Inside this period</h3><dl class="kv"><div><dt>Weekdays (Mon–Fri)</dt><dd data-k="wk">{_span(today,30)[0]}</dd></div><div><dt>Weekend days</dt><dd data-k="we">{_span(today,30)[1]}</dd></div><div><dt>US federal holidays on weekdays</dt><dd data-k="hn">{_hn(today,30)}</dd></div><div><dt>Work days (weekdays minus those holidays)</dt><dd data-k="wd">{_span(today,30)[0]-len(_hols(today,30))}</dd></div><div><dt>Target date falls in</dt><dd data-k="q">{_q(today+timedelta(30))}</dd></div></dl><ul class="afd-hl">{"".join(f'<li>{n} <span class="afd-hd">{o:%b} {o.day}, {o.year}</span></li>' for n,o in _hols(today,30))}</ul><p class="hint">Holidays use the federal observed-date rule (Saturday holidays move to Friday, Sunday holidays to Monday). State and company holidays differ.</p></div></div>
 <h2>Days from today</h2><div class="cards">{links_d}</div><h2>Weeks from today</h2><div class="cards">{links_w}</div></main>""" + footer())
     urls.append("/days-from-today/")
     return urls
