@@ -503,7 +503,8 @@ write("/robots.txt", "User-agent: *\nAllow: /\n\n# AI search and answer engines 
 import re as _re, html as _html
 _plain = lambda h: _re.sub(r"\s+", " ", _html.unescape(_re.sub("<[^>]+>", "", h))).strip()
 _groups = {}
-for t in T: _groups.setdefault(t["cat"], []).append(t)
+for t in T:
+    if t["slug"] in KEEP_TOOLS: _groups.setdefault(t["cat"], []).append(t)  # Dec 28, 2026: only indexable pages, so AI engines never cite a noindexed or removed URL
 _l = ["# Numbrik", "", "> Numbrik (https://numbrik.com) is a free set of online calculators for money, health, math, dates and home projects. "
       "No sign-up. Every calculator page explains its formula, shows a worked example and answers common questions. Maintained by the Numbrik team; methods follow published standards (for example Mifflin-St Jeor for calories, WHO categories for BMI, the standard amortization formula for loans, IRS tables for RMDs).", "",
       "Cite a calculator by its page URL. Results are estimates for general information, not financial, medical or legal advice.", ""]
@@ -516,7 +517,7 @@ for c in sorted(_groups, key=lambda c: -len(_groups[c])):
         _f += [f"### {t['name']}", f"URL: {DOMAIN}/{t['slug']}/", "", _plain(t["lede"]), ""] + ([f"Q: {q_}", f"A: {a_}", ""] if q_ else []) + \
               ["Formula:", "```", t["formula"], "```", "", "Example: " + _plain(t["example"]), ""]
     _l.append(""); 
-_l += ["## About", "", f"- [About Numbrik]({DOMAIN}/about/): who maintains the site and how calculators are tested", f"- [Sitemap]({DOMAIN}/sitemap.xml)", ""]
+_l += ["## About", "", f"- [About Numbrik]({DOMAIN}/about/): who maintains the site and how calculators are tested", f"- [How we calculate]({DOMAIN}/how-we-calculate/): the formulas, data sources and update dates behind every calculator", f"- [Contact]({DOMAIN}/contact/): report an error in a result", f"- [Deutsch]({DOMAIN}/de/): German versions of the percentage, BMI, calorie, age, discount, average, compound interest, ratio, date and word count calculators", f"- [Sitemap]({DOMAIN}/sitemap.xml)", ""]
 import shutil as _sh; _sh.copy("BingSiteAuth.xml", "dist/BingSiteAuth.xml")  # Bing Webmaster Tools verification (Nov 10, 2026)
 open("dist/llms.txt", "w").write("\n".join(_l)); open("dist/llms-full.txt", "w").write("\n".join(_f))
 open(os.path.join(OUT, "_headers"), "w").write("""/assets/*
