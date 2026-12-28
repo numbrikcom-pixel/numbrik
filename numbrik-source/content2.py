@@ -88,7 +88,7 @@ tool(id="paint", slug="paint-calculator", cat="Home", name="Paint Calculator",
  related=["sqft","concrete","convert","percent"])
 
 # ---------- random number ----------
-tool(id="random", slug="random-number-generator", cat="Fun", name="Random Number Generator",
+tool(id="random", slug="random-number-generator", cat="Math", name="Random Number Generator",
  short="Random number", desc="Random whole numbers in any range, with or without repeats.",
  title="Random Number Generator – Pick a Number | Numbrik",
  meta="Generate random numbers between any two values. Pick one number or up to 1,000, with or without repeats, sorted or as drawn. Fair and unbiased.",

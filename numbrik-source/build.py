@@ -159,7 +159,8 @@ KEEP_TOOLS = {  # Dec 2, 2026: cut further to the pages that earned Google impre
   "hours-calculator", "tip-calculator", "sales-tax-calculator", "pay-raise-calculator", "ratio-calculator", "days-between-dates",
   "auto-loan-calculator", "unit-converter", "final-grade-calculator", "calorie-calculator", "hourly-to-salary-calculator", "bmi-calculator",
   "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "compound-interest-calculator",
-  "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas", "qr-code-generator"}
+  "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas", "qr-code-generator",
+  "random-number-generator"}  # Dec 28, 2026: restored and moved to Math, it was Numbrik's most-cited page in Bing AI answers (18 citations)
 def pruned(path):
     if THIN.match(path): return True
     if path in ("/countdowns/", "/salary-conversions/", "/home-project-calculators/", "/random-and-game-tools/", "/insurance-calculators/"): return True

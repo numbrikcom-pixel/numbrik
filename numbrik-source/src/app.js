@@ -330,7 +330,7 @@ const TOOLS=[
   $('#out').innerHTML=`<span class="label">Paint needed</span><div class="big"><em>${num(amt,2)}</em>${u}</div>${kv([[ft?'Buy (whole gallons)':'Buy (whole litres)',num(Math.ceil(amt),0)+u],['Wall area',num(walls,1)+a],['Ceiling area',num(ceil,1)+a],['Total with '+coats+(coats>1?' coats':' coat'),num(area,1)+a]])}${copyBtn}`;return `${num(amt,2)}${u} of paint`},
  after(){bindSeg('punit',x=>{this.state.unit=x;open('paint')})}},
 
-{id:'random',cat:'Fun',name:'Random number',kw:'random number generator picker rng raffle pick a number between winner',desc:'Random whole numbers in any range, with or without repeats.',
+{id:'random',cat:'Math',name:'Random number',kw:'random number generator picker rng raffle pick a number between winner',desc:'Random whole numbers in any range, with or without repeats.',
  state:{last:null,key:''},
  render(){return `<div class="inputs"><div class="row">${field('rmin','From',1,{step:'1'})}${field('rmax','To',100,{step:'1'})}${field('rn','How many',1,{step:'1'})}</div>
   <div class="row"><div class="field"><label for="ru">Repeats</label><select id="ru"><option value="1">No repeats</option><option value="0">Allow repeats</option></select></div><div class="field"><label for="rs">Order</label><select id="rs"><option value="0">As drawn</option><option value="1">Sorted low to high</option></select></div></div>

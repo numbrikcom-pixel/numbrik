@@ -238,6 +238,58 @@ Work hours = working days × 8
 
 Example: 2026 has 261 weekdays. All 11 federal holidays fall on or are observed on a weekday, leaving 250 working days, or 2,000 hours at 8 hours a day. With 15 days of vacation you'd work 235 days. In 2027, New Year's Day 2028 falls on a Saturday and is observed on Friday, December 31, 2027, so 2027 has 249 working days.
 
+## Math
+
+### Average Calculator
+URL: https://numbrik.com/average-calculator/
+
+Paste or type a list of numbers to find the average (mean), median, mode, range, sum, count and geometric mean, with the working shown. Below you'll also find how to do a weighted average, average percentages, and the Excel and Google Sheets formulas.
+
+Q: How do you calculate the average?
+A: Add all the numbers and divide by how many there are. The average of 4, 8 and 15 is (4 + 8 + 15) ÷ 3 = 9. The median is the middle value when the numbers are sorted.
+
+Formula:
+```
+Mean = sum ÷ count
+Median = middle value of the sorted list
+Mode = most frequent value
+Range = largest − smallest
+```
+
+Example: For 4, 8, 15, 16, 23 and 42, the sum is 108 and there are 6 numbers, so the mean is 108 ÷ 6 = 18. The median is the mean of 15 and 16, which is 15.5. No number repeats, so there is no mode. The range is 42 − 4 = 38.
+
+### Random Number Generator
+URL: https://numbrik.com/random-number-generator/
+
+Pick one random number or up to 1,000 in any range, with or without repeats. Use it for raffles, games, classroom draws or choosing a winner.
+
+Q: How do you pick a random number?
+A: Numbers come from your browser's cryptographic random number generator. The calculator also uses rejection sampling, which throws away the few raw values that would make some numbers slightly more likely, so every number in the range has exactly the same chance.
+
+Formula:
+```
+Chance of a given number = 1 ÷ (highest − lowest + 1)
+Ways to draw k of n without repeats = n! ÷ (k! × (n − k)!)
+```
+
+Example: Picking one number from 1 to 100 gives each number a 1% chance. Drawing 6 numbers from 1 to 49 with no repeats can produce 13,983,816 different sets, so the chance of matching all six is 1 in 13,983,816.
+
+### Ratio Calculator
+URL: https://numbrik.com/ratio-calculator/
+
+Find the missing number in a proportion such as 3:4 = 12:?, and simplify any ratio to its lowest terms. Useful for scaling recipes, mixing concrete or paint, map scales, screen sizes and homework.
+
+Q: How do you solve a ratio or proportion?
+A: Two ratios are in proportion when they are equal fractions: A/B = C/D. Cross-multiplying gives A × D = B × C, so the missing value is D = B × C ÷ A.
+
+Formula:
+```
+A : B = C : D   →   D = B × C ÷ A
+Simplify: divide A and B by GCF(A, B)
+```
+
+Example: A recipe uses 3 cups of flour to 4 cups of milk. With 12 cups of flour you need 4 × 12 ÷ 3 = 16 cups of milk. The ratio 18:24 simplifies to 3:4, which is also 1:1.333.
+
 ## Health
 
 ### BMI Calculator
@@ -343,39 +395,3 @@ Average word length = letters ÷ words
 ```
 
 Example: A 1,500-word blog post takes about 6 minutes 18 seconds to read (1,500 ÷ 238) and about 10 minutes 43 seconds to read aloud (1,500 ÷ 140).
-
-## Math
-
-### Average Calculator
-URL: https://numbrik.com/average-calculator/
-
-Paste or type a list of numbers to find the average (mean), median, mode, range, sum, count and geometric mean, with the working shown. Below you'll also find how to do a weighted average, average percentages, and the Excel and Google Sheets formulas.
-
-Q: How do you calculate the average?
-A: Add all the numbers and divide by how many there are. The average of 4, 8 and 15 is (4 + 8 + 15) ÷ 3 = 9. The median is the middle value when the numbers are sorted.
-
-Formula:
-```
-Mean = sum ÷ count
-Median = middle value of the sorted list
-Mode = most frequent value
-Range = largest − smallest
-```
-
-Example: For 4, 8, 15, 16, 23 and 42, the sum is 108 and there are 6 numbers, so the mean is 108 ÷ 6 = 18. The median is the mean of 15 and 16, which is 15.5. No number repeats, so there is no mode. The range is 42 − 4 = 38.
-
-### Ratio Calculator
-URL: https://numbrik.com/ratio-calculator/
-
-Find the missing number in a proportion such as 3:4 = 12:?, and simplify any ratio to its lowest terms. Useful for scaling recipes, mixing concrete or paint, map scales, screen sizes and homework.
-
-Q: How do you solve a ratio or proportion?
-A: Two ratios are in proportion when they are equal fractions: A/B = C/D. Cross-multiplying gives A × D = B × C, so the missing value is D = B × C ÷ A.
-
-Formula:
-```
-A : B = C : D   →   D = B × C ÷ A
-Simplify: divide A and B by GCF(A, B)
-```
-
-Example: A recipe uses 3 cups of flour to 4 cups of milk. With 12 cups of flour you need 4 × 12 ÷ 3 = 16 cups of milk. The ratio 18:24 simplifies to 3:4, which is also 1:1.333.

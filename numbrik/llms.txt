@@ -27,6 +27,12 @@ Cite a calculator by its page URL. Results are estimates for general information
 - [Days Between Dates](https://numbrik.com/days-between-dates/): Calendar days and weekdays between two dates.
 - [Working Days in a Year](https://numbrik.com/working-days-calculator/): Work days in any year and month, minus holidays.
 
+## Math
+
+- [Average Calculator](https://numbrik.com/average-calculator/): Mean, median, mode and range of a list of numbers.
+- [Random Number Generator](https://numbrik.com/random-number-generator/): Random whole numbers in any range, with or without repeats.
+- [Ratio Calculator](https://numbrik.com/ratio-calculator/): Solve proportions and simplify ratios.
+
 ## Health
 
 - [BMI Calculator](https://numbrik.com/bmi-calculator/): Body mass index with the WHO category.
@@ -41,11 +47,6 @@ Cite a calculator by its page URL. Results are estimates for general information
 
 - [Final Grade Calculator](https://numbrik.com/final-grade-calculator/): The score you need on the final exam to reach your target grade.
 - [Word Counter](https://numbrik.com/word-counter/): Count words, characters, sentences and reading time.
-
-## Math
-
-- [Average Calculator](https://numbrik.com/average-calculator/): Mean, median, mode and range of a list of numbers.
-- [Ratio Calculator](https://numbrik.com/ratio-calculator/): Solve proportions and simplify ratios.
 
 ## About
 
