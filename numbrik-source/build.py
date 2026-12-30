@@ -161,6 +161,60 @@ KEEP_TOOLS = {  # Dec 2, 2026: cut further to the pages that earned Google impre
   "time-card-calculator", "working-days-calculator", "percentage-calculator", "mortgage-calculator", "compound-interest-calculator",
   "age-calculator", "discount-calculator", "average-calculator", "word-counter", "days-from-today", "days-until-christmas", "qr-code-generator",
   "random-number-generator"}  # Dec 28, 2026: restored and moved to Math, it was Numbrik's most-cited page in Bing AI answers (18 citations)
+
+# Dec 30, 2026: internal linking. Related cards stay inside the topic cluster; INLINE adds one
+# contextual link in each guide. Only KEEP_TOOLS pages are ever linked.
+REL = {
+  "time-card-calculator": ["hours-calculator", "hourly-to-salary-calculator", "pay-raise-calculator", "working-days-calculator"],
+  "hours-calculator": ["time-card-calculator", "hourly-to-salary-calculator", "pay-raise-calculator", "working-days-calculator"],
+  "hourly-to-salary-calculator": ["pay-raise-calculator", "time-card-calculator", "hours-calculator", "working-days-calculator"],
+  "pay-raise-calculator": ["hourly-to-salary-calculator", "percentage-calculator", "time-card-calculator", "hours-calculator"],
+  "mortgage-calculator": ["auto-loan-calculator", "compound-interest-calculator", "sales-tax-calculator", "percentage-calculator"],
+  "auto-loan-calculator": ["mortgage-calculator", "sales-tax-calculator", "compound-interest-calculator", "percentage-calculator"],
+  "compound-interest-calculator": ["mortgage-calculator", "auto-loan-calculator", "percentage-calculator", "pay-raise-calculator"],
+  "percentage-calculator": ["discount-calculator", "sales-tax-calculator", "tip-calculator", "ratio-calculator"],
+  "tip-calculator": ["sales-tax-calculator", "percentage-calculator", "discount-calculator"],
+  "sales-tax-calculator": ["discount-calculator", "tip-calculator", "percentage-calculator", "auto-loan-calculator"],
+  "discount-calculator": ["sales-tax-calculator", "percentage-calculator", "tip-calculator"],
+  "bmi-calculator": ["calorie-calculator", "unit-converter", "age-calculator"],
+  "calorie-calculator": ["bmi-calculator", "unit-converter", "age-calculator"],
+  "final-grade-calculator": ["average-calculator", "percentage-calculator", "word-counter"],
+  "word-counter": ["final-grade-calculator", "average-calculator", "random-number-generator"],
+  "random-number-generator": ["ratio-calculator", "average-calculator", "percentage-calculator"],
+  "ratio-calculator": ["percentage-calculator", "average-calculator", "unit-converter"],
+  "average-calculator": ["final-grade-calculator", "percentage-calculator", "ratio-calculator"],
+  "age-calculator": ["days-between-dates", "days-from-today", "working-days-calculator"],
+  "days-between-dates": ["working-days-calculator", "days-from-today", "age-calculator"],
+  "working-days-calculator": ["days-between-dates", "days-from-today", "hours-calculator"],
+  "unit-converter": ["ratio-calculator", "bmi-calculator", "percentage-calculator"],
+  "qr-code-generator": ["word-counter", "unit-converter", "random-number-generator"],
+  "days-from-today": ["days-between-dates", "working-days-calculator", "age-calculator"],
+  "days-until-christmas": ["days-between-dates", "days-from-today", "working-days-calculator"]}
+PSEUDO = [  # the two date pages that are built outside the tool template, as cards
+  {"id": "dft", "slug": "days-from-today", "cat": "Dates", "name": "Days from today", "desc": "The date 30, 60, 90 or any number of days from today."},
+  {"id": "xmas", "slug": "days-until-christmas", "cat": "Dates", "name": "Days until Christmas", "desc": "A live countdown to December 25, with the federal day off for each year."}]
+INLINE = {
+  "tip-calculator": '<p>Splitting a bill after tax? Work out the tax first with the <a href="/sales-tax-calculator/">sales tax calculator</a>, or use the <a href="/percentage-calculator/">percentage calculator</a> for any other percent.</p>',
+  "sales-tax-calculator": '<p>Shopping a sale? Take the discount off first with the <a href="/discount-calculator/">discount calculator</a>, then add tax to the lower price.</p>',
+  "pay-raise-calculator": '<p>To see what your new rate means per year or per month, put it into the <a href="/hourly-to-salary-calculator/">hourly to salary calculator</a>.</p>',
+  "ratio-calculator": '<p>Ratios and percentages describe the same share: in a 1:4 ratio the first part is 20% of the total, which you can check with the <a href="/percentage-calculator/">percentage calculator</a>.</p>',
+  "auto-loan-calculator": '<p>The <a href="/mortgage-calculator/">mortgage calculator</a> uses the same amortization formula for a home loan, and the <a href="/sales-tax-calculator/">sales tax calculator</a> shows the tax due on the car price.</p>',
+  "unit-converter": '<p>Converting your height and weight for a health check? The <a href="/bmi-calculator/">BMI calculator</a> takes US and metric units directly.</p>',
+  "final-grade-calculator": '<p>To find your current grade from several scores first, use the weighted mode of the <a href="/average-calculator/">average calculator</a>.</p>',
+  "calorie-calculator": '<p>Your calorie needs depend on your weight; the <a href="/bmi-calculator/">BMI calculator</a> shows where that weight sits in the healthy range.</p>',
+  "hourly-to-salary-calculator": '<p>Track the hours you actually work with the <a href="/time-card-calculator/">time card calculator</a>, then convert them to pay here.</p>',
+  "bmi-calculator": '<p>BMI shows where your weight sits; the <a href="/calorie-calculator/">calorie calculator</a> shows how many calories a day keep, lower or raise it.</p>',
+  "time-card-calculator": '<p>Once you know your weekly hours, the <a href="/hourly-to-salary-calculator/">hourly to salary calculator</a> turns your rate into weekly, monthly and yearly pay.</p>',
+  "working-days-calculator": '<p>For calendar days instead of work days, use <a href="/days-between-dates/">days between dates</a>; to find the date a set number of days ahead, use <a href="/days-from-today/">days from today</a>.</p>',
+  "percentage-calculator": '<p>For prices, the <a href="/discount-calculator/">discount calculator</a> and the <a href="/tip-calculator/">tip calculator</a> do the percent math for you.</p>',
+  "mortgage-calculator": '<p>Interest can also work for you: the <a href="/compound-interest-calculator/">compound interest calculator</a> shows how savings grow at a given rate.</p>',
+  "compound-interest-calculator": '<p>Interest works the other way on debt: the <a href="/mortgage-calculator/">mortgage calculator</a> shows how much interest a home loan costs over its full term.</p>',
+  "age-calculator": '<p>To count the days between any two other dates, such as an anniversary, use <a href="/days-between-dates/">days between dates</a>.</p>',
+  "discount-calculator": '<p>Sales tax is usually charged on the discounted price; the <a href="/sales-tax-calculator/">sales tax calculator</a> gives the final total.</p>',
+  "average-calculator": '<p>If each score counts for a different share of your grade, the <a href="/final-grade-calculator/">final grade calculator</a> shows what you need on the exam.</p>',
+  "word-counter": '<p>Working on a graded essay? The <a href="/final-grade-calculator/">final grade calculator</a> shows the score you need on your next assignment or exam.</p>',
+  "qr-code-generator": '<p>Shorter text makes a simpler QR code that scans more easily; check the length first with the <a href="/word-counter/">word counter</a>.</p>',
+  "random-number-generator": '<p>The chance of any one number is 1 divided by the size of the range; the <a href="/percentage-calculator/">percentage calculator</a> turns that into a percent, for example 1 in 40 is 2.5%.</p>'}
 def pruned(path):
     if THIN.match(path): return True
     if path in ("/countdowns/", "/salary-conversions/", "/home-project-calculators/", "/random-and-game-tools/", "/insurance-calculators/"): return True
@@ -224,11 +278,12 @@ for t in T:
     faqs = "".join(f'<div class="qa"><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in t["faqs"])
     quick = f'<section class="quick-answer" aria-label="Quick answer"><h2>{E(qq)}</h2><p>{E(qa_a)}</p></section>' if qq else ""
     _rel = [BYID[r] for r in t["related"] if r in BYID and BYID[r]["slug"] in KEEP_TOOLS and r != t["id"]]
+    if t["slug"] in REL: _rel = [x for sl in REL[t["slug"]] for x in T + PSEUDO if x["slug"] == sl]
     for _x in T:
-        if len(_rel) >= 4: break
+        if len(_rel) >= 4 or t["slug"] in REL: break
         if _x["slug"] in KEEP_TOOLS and _x["id"] != t["id"] and _x not in _rel and _x["cat"] == t["cat"]: _rel.append(_x)
     for _x in T:
-        if len(_rel) >= 4: break
+        if len(_rel) >= 4 or t["slug"] in REL: break
         if _x["slug"] in KEEP_TOOLS and _x["id"] != t["id"] and _x not in _rel: _rel.append(_x)
     related = "".join(card(x) for x in _rel[:6])
     page = head(t["title"], t["meta"], path, ld) + f"""
@@ -246,7 +301,7 @@ for t in T:
       <h2>How to use the {E(t["name"])}</h2>
       <ol>{steps}</ol>
       <h2>How it works</h2>
-      {t["how"]}
+      {t["how"]}{INLINE.get(t["slug"], "")}
       <h3>Formula</h3>
       <pre class="formula">{E(t["formula"])}</pre>
       <h2>Example</h2>
@@ -299,7 +354,7 @@ home = head("Free Online Calculator & Everyday Calculators | Numbrik",
     <p class="lede">Hours and pay, loans, grades, health and everyday conversions. Results update live, units and currency follow your region, and nothing you enter leaves your browser.</p>
     <div class="pop"><span>Popular:</span>{pop}</div>
     <div class="panel"><div class="panel-body" id="toolBody" data-tool="scientific"><p class="loading">Loading calculator…</p><noscript><p class="loading">Turn on JavaScript to enter your own numbers.</p></noscript></div></div>
-    <p class="hint">Need more? Open the full <a href="/scientific-calculator/">scientific calculator</a> page or pick a calculator below.</p>
+    <p class="hint">Need something specific? Pick a calculator below.</p>
   </section>
   <div class="wrap home-cats">{cat_html}</div>
   <section class="wrap home-cats" aria-label="Quick answers"><section><h2>Quick answers</h2><div class="cards">
@@ -708,3 +763,59 @@ for _t in ("Holiday countdowns", "Days from today"):
     if _m: _x += _m.group(1); _h = _h.replace(_m.group(0), "")
 _h = re.sub(r'(<h2>Dates &amp; time</h2><ul class="linklist">.*?)(</ul>)', lambda m: m.group(1) + _x + m.group(2), _h, count=1, flags=re.S)
 open(_f, "w").write(_h)
+
+# 5) Dec 30, 2026 internal linking pass.
+#  a) the two date pages built outside the tool template get the same breadcrumb schema and related cards
+_KS = set(KEEP_TOOLS)
+_BYS = {t["slug"]: t for t in T + PSEUDO}
+def _relsec(slug):
+    return ('<section class="related" aria-label="Related calculators"><h2>Related calculators</h2><div class="cards">'
+            + "".join(card(_BYS[s]) for s in REL[slug] if s in _BYS) + '</div></section>')
+for _s in ("days-from-today", "days-until-christmas"):
+    _f = os.path.join(OUT, _s, "index.html"); _h = open(_f).read()
+    if 'class="related"' not in _h: _h = _h.replace("</main>", _relsec(_s) + "</main>", 1)
+    if "BreadcrumbList" not in _h:
+        _items = re.findall(r'<nav class="wrap crumbs"[^>]*><ol>(.*?)</ol>', _h, re.S)[0]
+        _bc = re.findall(r'<li>(?:<a href="([^"]*)">)?([^<]+)', _items)
+        _ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": html.unescape(n), "item": DOMAIN + (u or f"/{_s}/")} for i, (u, n) in enumerate(_bc)]}
+        _ld["itemListElement"].append({"@type": "ListItem", "position": len(_bc) + 1, "name": html.unescape(re.search(r'<li aria-current="page">([^<]+)', _items).group(1)), "item": f"{DOMAIN}/{_s}/"})
+        _h = _h.replace("</head>", '<script type="application/ld+json">' + json.dumps(_ld) + "</script></head>", 1)
+    _h = re.sub(r"<h2>Planning the turkey\?</h2><p>.*?</p>", "", _h, flags=re.S)  # only linked to a noindex page
+    open(_f, "w").write(_h)
+#  b) HTML sitemap: list only the indexable pages, grouped by category
+_IDX_HUBS = []
+for _slug, _hname, _a, _b in cats.CATS.values():
+    _p = os.path.join(OUT, _slug, "index.html")
+    if os.path.exists(_p) and "noindex" not in open(_p).read(): _IDX_HUBS.append((f"/{_slug}/", _hname))
+_sm2 = ""
+for _cat in list(dict.fromkeys(ORDER + ["Math"])):
+    _tl = [t for t in T if t["cat"] == _cat and t["slug"] in _KS]
+    _extra = [(f"/{p['slug']}/", p["name"]) for p in PSEUDO] if _cat == "Dates & time" else []
+    if _tl: _sm2 += f"<h2>{E(_cat)}</h2>" + _ul([(f"/{t['slug']}/", t["name"]) for t in _tl] + _extra)
+_sm2 += "<h2>Categories</h2>" + _ul(_IDX_HUBS)
+_sm2 += "<h2>About Numbrik</h2>" + _ul([("/about/", "About"), ("/how-we-calculate/", "How we calculate"), ("/contact/", "Contact"), ("/privacy-policy/", "Privacy policy"), ("/terms/", "Terms of use")])
+_f = os.path.join(OUT, "sitemap", "index.html"); _h = open(_f).read()
+_h = re.sub(r'(<p class="lede">)[^<]*(</p>).*?(</main>)', lambda m: m.group(1) + "Every Numbrik calculator, grouped by topic." + m.group(2) + _sm2 + m.group(3), _h, count=1, flags=re.S)
+open(_f, "w").write(_h)
+#  c) safety net: no indexable English page links to a noindexed or missing page; such links become plain text.
+#     German pages keep their language-switch link to the English original (it matches hreflang).
+_DEAD = {}
+def _dead(u):
+    if u not in _DEAD:
+        _p = os.path.join(OUT, u.strip("/"), "index.html")
+        _DEAD[u] = (not os.path.exists(_p)) or ("noindex" in open(_p).read())
+    return _DEAD[u]
+_n = 0
+for _f in _gl.glob(os.path.join(OUT, "**/index.html"), recursive=True):
+    _h = open(_f).read()
+    if "noindex" in _h or "/embed/" in _f: continue
+    def _unlink(m):
+        global _n
+        if _dead(m.group(1)): _n += 1; return m.group(2)
+        return m.group(0)
+    _o = _h
+    _h = re.sub(r'<a href="(/[a-z0-9-]+/)">([^<]*)</a>', _unlink, _h)
+    _h = re.sub(r'<a class="card" href="(/[a-z0-9-]+/)">.*?</a>', lambda m: "" if _dead(m.group(1)) else m.group(0), _h, flags=re.S)
+    if _h != _o: open(_f, "w").write(_h)
+print("internal linking: unlinked", _n, "links to noindexed pages")
